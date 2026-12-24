@@ -1,32 +1,39 @@
-# Damian Tomczyszyn — portfolio
+# Damian Tomczyszyn, portfolio
 
-Personal portfolio site: **https://damiantomczyszyn.github.io/About-Me/** (English: `?lang=en`).
+Personal site: **https://damiantomczyszyn.github.io/About-Me/** (English: `?lang=en`).
 
-Static HTML/CSS with a little vanilla JavaScript, served by GitHub Pages from `main`. No build step, no external CDNs, no cookies or analytics.
+Static HTML, CSS and a little vanilla JavaScript, served by GitHub Pages from `main`. No build step, no external CDNs, no cookies or analytics.
 
 ## Structure
 
 | Path | What it is |
 |---|---|
 | `index.html` | The whole page, Polish and English side by side |
-| `css/styles.css` | Design tokens (light/dark), layout, print styles |
-| `js/main.js` | Progressive enhancement: language and theme toggles, mobile menu, copy e-mail |
-| `fonts/` | Self-hosted Inter and JetBrains Mono (variable, latin + latin-ext) |
-| `img/` | Portrait (WebP/JPEG, 320/480 px), favicon, Open Graph image |
+| `css/styles.css` | Colour tokens (dark by default, light opt-in), layout, print styles |
+| `js/main.js` | Progressive enhancement: language, theme, current section, copy e-mail |
+| `fonts/` | Self-hosted Red Hat Display, Text and Mono (variable, latin + latin-ext, SIL OFL) |
+| `img/portrait-*` | Portrait cropped so the white studio background melts into the white badge |
+| `img/ocr-line-*.png` | Three lines of a 1916 book scan from the BSc thesis test set |
+| `img/og-image.jpg` | Preview shown when the link is shared |
 | `docs/CV_Dark_Uniwersalne.html` | Source of the CV |
 | `docs/Damian_Tomczyszyn_CV_Uniwersalne.pdf` | The CV linked from the site (keep this file name stable) |
 
 ## Editing content
 
-Every piece of text exists twice, as a pair of elements with `lang="pl"` and `lang="en"`:
+Every text exists twice, as a pair of elements with `lang="pl"` and `lang="en"`:
 
 ```html
 <span lang="pl">Kontakt</span><span lang="en">Contact</span>
 ```
 
-CSS shows only the pair matching `<html lang>`. Without JavaScript the page is Polish. Attributes that can't be paired (such as `aria-label` and `alt`) use `data-label-pl` / `data-label-en` and `data-alt-pl` / `data-alt-en`. The page title and description live in `data-title-*` / `data-description-*` on `<html>`.
+CSS shows only the pair matching `<html lang>`. Without JavaScript the page is Polish. Text that must stay visible in both versions (the English book quoted in the OCR project) carries `data-keep`. Attributes can't be paired, so `aria-label` and `alt` use `data-label-pl` / `data-label-en` and `data-alt-pl` / `data-alt-en`. The page title and description live in `data-title-*` / `data-description-*` on `<html>`.
 
-In the skills section, `tag--pro` marks technologies used in the current job (per the CV). Leave it off everything else.
+Rules the content follows:
+
+- **Skills table:** the first column lists only what is used in the current job, per the CV. Everything else goes in the second.
+- **Diagrams:** a solid line means built, a dashed line (`node--planned`) means planned.
+- **OCR figure:** the text under each scanned line is the network's real output, copied from `recognized_texts.txt` in the thesis repository. `<mark>` underlines its errors.
+- **Repository links:** the .NET API and the irrigation project have no link yet; comments in `index.html` mark where to add them.
 
 ## Regenerating the CV PDF
 
@@ -34,7 +41,7 @@ Use a real browser print, not "Microsoft Print to PDF", which turns the text int
 
 ```js
 await page.goto('file:///…/docs/CV_Dark_Uniwersalne.html', { waitUntil: 'networkidle' });
-await page.pdf({ path: 'docs/Damian_Tomczyszyn_CV_Uniwersalne.pdf', format: 'A4', printBackground: true, margin: { top: 0, right: 0, bottom: 0, left: 0 } });
+await page.pdf({ path: 'docs/Damian_Tomczyszyn_CV_Uniwersalne.pdf', format: 'A4', printBackground: true, tagged: true, margin: { top: 0, right: 0, bottom: 0, left: 0 } });
 ```
 
 Or open the HTML in Chrome, choose Print → Save as PDF, set margins to None and turn on Background graphics.

@@ -1,87 +1,69 @@
-// Progressive enhancement only: the page is complete and readable without JS
-// (Polish, system theme, plain anchor navigation).
+// Progressive enhancement only: without JavaScript the page is complete,
+// in Polish, in the dark theme, with plain anchor navigation.
 (function () {
   "use strict";
 
   var root = document.documentElement;
-  var STORE = { lang: "dt-lang", theme: "dt-theme" };
   var SITE_URL = "https://damiantomczyszyn.github.io/About-Me/";
 
-  function store(key, value) {
+  function save(key, value) {
     try {
-      if (value === undefined) return localStorage.getItem(key);
       localStorage.setItem(key, value);
     } catch (e) {
-      return null;
+      // Private mode or blocked storage: the choice lasts until the page is closed.
     }
   }
 
-  function onMediaChange(query, handler) {
-    if (query.addEventListener) query.addEventListener("change", handler);
-    else if (query.addListener) query.addListener(handler);
+  function all(selector) {
+    return Array.prototype.slice.call(document.querySelectorAll(selector));
   }
 
   function setMeta(selector, value) {
-    document.querySelectorAll(selector).forEach(function (el) {
-      if (value) el.setAttribute("content", value);
+    all(selector).forEach(function (el) {
+      el.setAttribute("content", value);
     });
   }
 
   /* Language -------------------------------------------------------------- */
-  var meta = {
-    pl: {
-      title: root.getAttribute("data-title-pl"),
-      description: root.getAttribute("data-description-pl"),
-      locale: "pl_PL",
-      url: SITE_URL,
-    },
-    en: {
-      title: root.getAttribute("data-title-en"),
-      description: root.getAttribute("data-description-en"),
-      locale: "en_GB",
-      url: SITE_URL + "?lang=en",
-    },
-  };
-
   function applyLang(lang, persist) {
-    lang = String(lang).toLowerCase() === "en" ? "en" : "pl";
+    lang = lang === "en" ? "en" : "pl";
     root.lang = lang;
-    if (meta[lang].title) document.title = meta[lang].title;
-    setMeta('meta[name="description"]', meta[lang].description);
-    setMeta('meta[property="og:title"]', meta[lang].title);
-    setMeta('meta[property="og:description"]', meta[lang].description);
-    setMeta('meta[property="og:locale"]', meta[lang].locale);
-    setMeta('meta[property="og:url"]', meta[lang].url);
-    var canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) canonical.setAttribute("href", meta[lang].url);
 
-    document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+    var title = root.getAttribute("data-title-" + lang);
+    var description = root.getAttribute("data-description-" + lang);
+    var url = lang === "en" ? SITE_URL + "?lang=en" : SITE_URL;
+    document.title = title;
+    setMeta('meta[name="description"], meta[property="og:description"]', description);
+    setMeta('meta[property="og:title"]', title);
+    setMeta('meta[property="og:url"]', url);
+    setMeta('meta[property="og:locale"]', lang === "en" ? "en_GB" : "pl_PL");
+    document.querySelector('link[rel="canonical"]').setAttribute("href", url);
+
+    all("[data-set-lang]").forEach(function (btn) {
       btn.setAttribute("aria-pressed", String(btn.getAttribute("data-set-lang") === lang));
     });
 
-    // Attributes that can't be expressed with lang-paired elements.
-    document.querySelectorAll("[data-label-pl]").forEach(function (el) {
+    // Attributes can't be written as lang="pl" / lang="en" pairs.
+    all("[data-label-pl]").forEach(function (el) {
       el.setAttribute("aria-label", el.getAttribute("data-label-" + lang));
-      if (el.hasAttribute("title") && !el.hasAttribute("data-set-lang")) el.setAttribute("title", el.getAttribute("data-label-" + lang));
     });
-    document.querySelectorAll("[data-alt-pl]").forEach(function (el) {
+    all("[data-alt-pl]").forEach(function (el) {
       el.setAttribute("alt", el.getAttribute("data-alt-" + lang));
     });
 
-    if (persist) {
-      store(STORE.lang, lang);
-      try {
-        var url = new URL(window.location.href);
-        if (lang === "pl") url.searchParams.delete("lang");
-        else url.searchParams.set("lang", lang);
-        history.replaceState(null, "", url);
-      } catch (e) {
-        // file:// or sandboxed contexts: the saved choice is enough.
-      }
+    if (!persist) return;
+    save("dt-lang", lang);
+    try {
+      var here = new URL(location.href);
+      if (lang === "en") here.searchParams.set("lang", "en");
+      else here.searchParams.delete("lang");
+      history.replaceState(null, "", here);
+    } catch (e) {
+      // file:// or a sandboxed frame: the saved choice is enough.
     }
   }
 
-  document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+  all("[data-set-lang]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       applyLang(btn.getAttribute("data-set-lang"), true);
     });
@@ -90,140 +72,94 @@
 
   /* Theme ----------------------------------------------------------------- */
   var themeBtn = document.querySelector("[data-theme-toggle]");
-  var darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
-
-  function currentTheme() {
-    return root.getAttribute("data-theme") || (darkQuery.matches ? "dark" : "light");
-  }
 
   function syncTheme() {
-    var dark = currentTheme() === "dark";
-    if (themeBtn) themeBtn.setAttribute("aria-pressed", String(dark));
-    // Once the visitor picks a theme, both theme-color metas follow it.
-    if (root.hasAttribute("data-theme")) setMeta('meta[name="theme-color"]', dark ? "#0f172a" : "#f8fafc");
+    var light = root.getAttribute("data-theme") === "light";
+    themeBtn.setAttribute("aria-pressed", String(light));
+    setMeta('meta[name="theme-color"]', light ? "#edf2f8" : "#0f172a");
   }
 
-  if (themeBtn) {
-    themeBtn.addEventListener("click", function () {
-      var next = currentTheme() === "dark" ? "light" : "dark";
-      root.setAttribute("data-theme", next);
-      store(STORE.theme, next);
-      syncTheme();
-    });
-  }
-  onMediaChange(darkQuery, syncTheme);
+  themeBtn.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+    root.setAttribute("data-theme", next);
+    save("dt-theme", next);
+    syncTheme();
+  });
   syncTheme();
 
-  /* Mobile navigation ----------------------------------------------------- */
-  var header = document.querySelector(".site-header");
-  var nav = document.getElementById("site-nav");
-  var menuBtn = document.querySelector("[data-menu-toggle]");
+  /* Things that depend on what is on screen -------------------------------- */
+  if ("IntersectionObserver" in window) {
+    var links = {};
+    all('.nav a[href^="#"]').forEach(function (a) {
+      links[a.getAttribute("href").slice(1)] = a;
+    });
 
-  function setMenu(open, focusFirst) {
-    if (!nav || !menuBtn) return;
-    nav.classList.toggle("is-open", open);
-    if (header) header.classList.toggle("menu-open", open);
-    menuBtn.setAttribute("aria-expanded", String(open));
-    if (open && focusFirst) {
-      var first = nav.querySelector("a");
-      if (first) first.focus();
-    }
-  }
-
-  if (nav && menuBtn) {
-    menuBtn.addEventListener("click", function (e) {
-      // Keyboard activation (detail === 0) moves focus into the menu.
-      setMenu(menuBtn.getAttribute("aria-expanded") !== "true", e.detail === 0);
-    });
-    nav.addEventListener("click", function (e) {
-      if (e.target.closest("a")) setMenu(false);
-    });
-    document.addEventListener("click", function (e) {
-      if (menuBtn.getAttribute("aria-expanded") === "true" && !nav.contains(e.target) && !menuBtn.contains(e.target)) {
-        setMenu(false);
-      }
-    });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && menuBtn.getAttribute("aria-expanded") === "true") {
-        setMenu(false);
-        menuBtn.focus();
-      }
-    });
-    onMediaChange(window.matchMedia("(min-width: 961px)"), function (e) {
-      if (e.matches) setMenu(false);
-    });
-  }
-
-  /* Current section in nav ------------------------------------------------ */
-  var links = Array.prototype.slice.call(document.querySelectorAll(".nav__link[href^='#']"));
-  if ("IntersectionObserver" in window && links.length) {
-    var byId = {};
-    links.forEach(function (a) {
-      byId[a.getAttribute("href").slice(1)] = a;
-    });
     var spy = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
           if (!entry.isIntersecting) return;
-          links.forEach(function (a) {
-            a.removeAttribute("aria-current");
+          Object.keys(links).forEach(function (id) {
+            if (id === entry.target.id) links[id].setAttribute("aria-current", "true");
+            else links[id].removeAttribute("aria-current");
           });
-          var link = byId[entry.target.id];
-          if (link) link.setAttribute("aria-current", "true");
         });
       },
       { rootMargin: "-45% 0px -50% 0px" }
     );
-    // The hero has no nav link; observing it clears the highlight at the top.
-    ["top"].concat(Object.keys(byId)).forEach(function (id) {
-      var section = document.getElementById(id);
-      if (section) spy.observe(section);
+    // The intro has no link of its own; watching it clears the highlight at the top.
+    ["top"].concat(Object.keys(links)).forEach(function (id) {
+      spy.observe(document.getElementById(id));
+    });
+
+    // Diagram traffic moves only while the diagram is visible.
+    var live = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        entry.target.classList.toggle("is-live", entry.isIntersecting);
+      });
+    });
+    all("[data-live]").forEach(function (el) {
+      live.observe(el);
     });
   }
 
-  /* Copy e-mail ----------------------------------------------------------- */
-  var status = document.getElementById("copy-status");
-  var COPY_MSG = {
-    pl: { ok: "Skopiowano adres e-mail", fail: "Nie udało się skopiować. Adres został zaznaczony – skopiuj go ręcznie." },
-    en: { ok: "Email address copied", fail: "Couldn’t copy. The address is now selected – copy it manually." },
+  /* Copy e-mail ------------------------------------------------------------ */
+  var MESSAGES = {
+    pl: { ok: "Skopiowano", fail: "Zaznaczono adres, skopiuj go ręcznie" },
+    en: { ok: "Copied", fail: "Address selected, copy it by hand" },
   };
+  var copyBtn = document.querySelector("[data-copy]");
+  var status = document.getElementById("copy-status");
 
-  document.querySelectorAll("[data-copy]").forEach(function (btn) {
-    if (!navigator.clipboard || !navigator.clipboard.writeText) return;
-    btn.hidden = false;
+  if (copyBtn && navigator.clipboard && navigator.clipboard.writeText) {
+    var original = copyBtn.innerHTML;
     var timer;
+    copyBtn.hidden = false;
 
-    function announce(ok) {
-      var msg = COPY_MSG[root.lang === "en" ? "en" : "pl"];
-      if (status) status.textContent = ok ? msg.ok : msg.fail;
-      btn.classList.toggle("is-done", ok);
+    var report = function (ok) {
+      var text = MESSAGES[root.lang === "en" ? "en" : "pl"][ok ? "ok" : "fail"];
+      copyBtn.textContent = text;
+      status.textContent = text;
       clearTimeout(timer);
       timer = setTimeout(function () {
-        btn.classList.remove("is-done");
-        if (status) status.textContent = "";
+        copyBtn.innerHTML = original;
+        status.textContent = "";
       }, 2500);
-    }
+    };
 
-    function selectValue() {
-      var value = btn.parentNode.querySelector(".contact-row__value");
-      if (!value || !window.getSelection) return;
-      var range = document.createRange();
-      range.selectNodeContents(value);
-      var sel = window.getSelection();
-      sel.removeAllRanges();
-      sel.addRange(range);
-    }
-
-    btn.addEventListener("click", function () {
-      navigator.clipboard.writeText(btn.getAttribute("data-copy")).then(
+    copyBtn.addEventListener("click", function () {
+      navigator.clipboard.writeText(copyBtn.getAttribute("data-copy")).then(
         function () {
-          announce(true);
+          report(true);
         },
         function () {
-          selectValue();
-          announce(false);
+          var range = document.createRange();
+          range.selectNodeContents(copyBtn.parentNode.querySelector("a"));
+          var selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+          report(false);
         }
       );
     });
-  });
+  }
 })();
