@@ -30,7 +30,7 @@ CSS shows the English half when `<html lang>` is `en` and the Polish half in eve
 
 Rules the content follows:
 
-- **Skills table:** the first column lists only what is used in the current job, per the CV (Bash and Git are not tied to the job there, the owner confirmed them). Everything else goes in the second. On phones the column names become short labels, set in `css/styles.css` (`.skills td:nth-child(…)::before`).
+- **Skills table:** the first column lists only what is used in the current job, per the CV (Bash and Git are not tied to the job there, but the owner confirmed them). Everything else goes in the second. On phones the column names become short labels, set in `css/styles.css` (`.skills td:nth-child(…)::before`).
 - **Diagrams:** a solid line means built, a dashed line (`node--planned`) means planned.
 - **OCR figure:** the text under each scanned line is the program's real output, i.e. the network's reading after its spell-checker, copied from `recognized_texts.txt` in the thesis repository. `<mark>` underlines the errors.
 - **Repository links:** the .NET API and the irrigation project have no link yet; comments in `index.html` mark where to add them.
