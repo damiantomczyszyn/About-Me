@@ -79,6 +79,8 @@
     });
   });
   applyLang(root.lang, false);
+  // A remembered choice of English goes into the address too, so a copied link opens in English.
+  if (root.lang === "en") syncUrl();
   // Back and Forward change the address, not the language on screen.
   window.addEventListener("popstate", syncUrl);
 

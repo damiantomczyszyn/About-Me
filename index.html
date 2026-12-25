@@ -80,7 +80,7 @@
 
     <header class="top">
         <div class="wrap top__in">
-            <a class="brand" href="#top" aria-label="Damian Tomczyszyn, początek strony" data-label-pl="Damian Tomczyszyn, początek strony" data-label-en="Damian Tomczyszyn, back to top">~/damian</a>
+            <a class="brand" href="#" aria-label="Damian Tomczyszyn, początek strony" data-label-pl="Damian Tomczyszyn, początek strony" data-label-en="Damian Tomczyszyn, back to top">~/damian</a>
 
             <nav class="nav" aria-label="Nawigacja główna" data-label-pl="Nawigacja główna" data-label-en="Main navigation">
                 <a href="#doswiadczenie"><span lang="pl">Doświadczenie</span><span lang="en">Experience</span></a>
@@ -116,6 +116,8 @@
                     </p>
                     <p class="lede" lang="pl">W&nbsp;Narodowym Funduszu Zdrowia tworzę API i&nbsp;aplikacje wewnętrzne w&nbsp;C#/.NET oraz skrypty w&nbsp;Pythonie, które łączą dane z&nbsp;PostgreSQL, Oracle i&nbsp;DB2. Po pracy rozwijam homelab z&nbsp;domeną Active Directory i&nbsp;uczę się bezpieczeństwa IT.</p>
                     <p class="lede" lang="en">At Poland’s National Health Fund (NFZ), I build APIs and internal applications in C#/.NET, and Python scripts that bring together data from PostgreSQL, Oracle and DB2. Outside work, I run a homelab with an Active Directory domain and I’m learning IT security.</p>
+                    <!-- Print only: the buttons below are hidden on paper, so page 1 shows the details themselves. -->
+                    <p class="print-contact"><a href="mailto:Damian.Tomczyszyn@outlook.my">Damian.Tomczyszyn@outlook.my</a><br><a href="tel:+48730775485">+48 730 775 485</a><br><a href="https://www.linkedin.com/in/tomczyszyn/">linkedin.com/in/tomczyszyn</a></p>
                     <div class="actions">
                         <a class="btn" href="docs/Damian_Tomczyszyn_CV_Uniwersalne.pdf" target="_blank" rel="noopener">
                             <span lang="pl">Zobacz CV (PDF)<span class="hush">, otwiera się w&nbsp;nowej karcie</span></span>
@@ -151,7 +153,7 @@
                         </div>
                         <div>
                             <dt><span lang="pl">Otwarty na oferty</span><span lang="en">Open to</span></dt>
-                            <dd><span lang="pl">.NET i&nbsp;Python, DevOps, bezpieczeństwo IT</span><span lang="en">.NET and Python development, DevOps, IT security</span></dd>
+                            <dd><span lang="pl">.NET i&nbsp;Python, DevOps, bezpieczeństwo IT</span><span lang="en">.NET and Python development, DevOps, IT&nbsp;security</span></dd>
                         </div>
                         <div>
                             <dt><span lang="pl">Wykształcenie</span><span lang="en">Education</span></dt>
@@ -159,7 +161,7 @@
                         </div>
                         <div>
                             <dt><span lang="pl">Języki</span><span lang="en">Languages</span></dt>
-                            <dd><span lang="pl">polski (ojczysty), angielski (B1/B2)</span><span lang="en">Polish (native), English (B1/B2)</span></dd>
+                            <dd><span lang="pl">polski (ojczysty), angielski&nbsp;(B1/B2)</span><span lang="en">Polish (native), English&nbsp;(B1/B2)</span></dd>
                         </div>
                     </dl>
                 </div>
@@ -176,17 +178,6 @@
                         <h3><span lang="pl">Informatyk (Backend &amp; Platform Engineer)</span><span lang="en">IT Specialist (Backend &amp; Platform Engineer)</span></h3>
                         <p class="job__org"><span lang="pl">Narodowy Fundusz Zdrowia (NFZ), Warszawa</span><span lang="en">Poland’s National Health Fund (NFZ), Warsaw</span></p>
 
-                        <!-- Hidden from screen readers: the "Dane" paragraph below says the same in words. -->
-                        <div class="flow" aria-hidden="true">
-                            <ul>
-                                <li class="node">PostgreSQL</li>
-                                <li class="node">Oracle</li>
-                                <li class="node">DB2</li>
-                            </ul>
-                            <svg viewBox="0 0 48 120" preserveAspectRatio="none"><path d="M0 18H24V102H0M0 60H48"/></svg>
-                            <p class="node"><strong>Python</strong> Pandas, SQLAlchemy</p>
-                        </div>
-
                         <div class="duties">
                             <div>
                                 <h4><span lang="pl">Aplikacje wewnętrzne</span><span lang="en">Internal applications</span></h4>
@@ -197,6 +188,16 @@
                                 <h4><span lang="pl">Dane</span><span lang="en">Data</span></h4>
                                 <p lang="pl">Piszę skrypty w&nbsp;<b>Pythonie</b> (Pandas, SQLAlchemy), które przetwarzają i&nbsp;łączą dane z&nbsp;<b>PostgreSQL</b>, <b>Oracle</b> i&nbsp;<b>DB2</b>, zastępując powtarzalną ręczną pracę. Procesy bazodanowe automatyzuję za pomocą <b>pgAgenta</b>.</p>
                                 <p lang="en">I write <b>Python</b> scripts (Pandas, SQLAlchemy) that process and combine data from <b>PostgreSQL</b>, <b>Oracle</b> and <b>DB2</b>, replacing repetitive manual work. I automate database jobs with <b>pgAgent</b>.</p>
+                                <!-- Hidden from screen readers: the paragraph above says the same in words. -->
+                                <div class="flow" aria-hidden="true">
+                                    <ul>
+                                        <li class="node">PostgreSQL</li>
+                                        <li class="node">Oracle</li>
+                                        <li class="node">DB2</li>
+                                    </ul>
+                                    <svg viewBox="0 0 48 120" preserveAspectRatio="none"><path d="M0 18H24V102H0M0 60H48"/></svg>
+                                    <p class="node"><strong>Python</strong> Pandas, SQLAlchemy</p>
+                                </div>
                             </div>
                             <div>
                                 <h4><span lang="pl">Serwery testowe</span><span lang="en">Test servers</span></h4>
@@ -256,14 +257,14 @@
                         <p lang="pl">Następny krok to automatyczne postawienie <a href="https://github.com/Orange-Cyberdefense/GOAD">GOAD</a>, laboratorium z&nbsp;celowo zostawionymi lukami, w&nbsp;którym ćwiczy się ataki na Active Directory.</p>
                         <p lang="en">The next step is an automated build of <a href="https://github.com/Orange-Cyberdefense/GOAD">GOAD</a>, a deliberately vulnerable lab for practising attacks on Active Directory.</p>
                     </div>
-                    <figure data-live>
+                    <figure>
                         <div class="box">
                             <p class="box__name">Proxmox&nbsp;VE</p>
                             <div class="box__grid">
                                 <div class="node">
                                     <strong>Windows Server 2022/2025</strong>
-                                    <span lang="pl">domena Active Directory: logowanie, zasady grupy (GPO), uprawnienia (RBAC)</span>
-                                    <span lang="en">Active Directory domain: sign-in, Group Policy (GPO), role-based permissions (RBAC)</span>
+                                    <span lang="pl">domena Active Directory: logowanie, zasady grupy (GPO), uprawnienia&nbsp;(RBAC)</span>
+                                    <span lang="en">Active Directory domain: sign-in, Group Policy (GPO), role-based permissions&nbsp;(RBAC)</span>
                                 </div>
                                 <div class="node node--planned">
                                     <strong>GOAD <em><span lang="pl">w&nbsp;planach</span><span lang="en">planned</span></em></strong>
@@ -272,7 +273,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="mesh">
+                        <div class="mesh" data-live>
                             <svg viewBox="0 0 240 108" aria-hidden="true">
                                 <path class="mesh__line" d="M33 0V54M120 0V54M207 0V54M47 65H106M134 65H193M33 76C33 112 207 112 207 76"/>
                                 <rect x="19" y="54" width="28" height="22" rx="4"/><rect x="106" y="54" width="28" height="22" rx="4"/><rect x="193" y="54" width="28" height="22" rx="4"/>
@@ -292,7 +293,7 @@
                         <p lang="pl">Projekt studencki z&nbsp;2022 roku, robiony w&nbsp;czteroosobowym zespole. Byłem jedną z&nbsp;dwóch osób od backendu, zajmowałem się też testami.</p>
                         <p lang="en">A 2022 student project by a team of four. I was one of two backend developers and also worked on testing.</p>
                         <p lang="pl">Główny feed zbiera posty użytkownika, jego znajomych i&nbsp;grup, które założył. Docker Compose uruchamia API dopiero wtedy, gdy baza jest gotowa, a&nbsp;na Heroku wdrażał je Bitbucket Pipelines. Logowania nie ma: API działa w&nbsp;imieniu jednego użytkownika wpisanego w&nbsp;kod.</p>
-                        <p lang="en">The main feed combines a user’s own posts with those of their friends and of the groups they created. Docker Compose starts the API only once the database is ready, and Bitbucket Pipelines deployed it to Heroku. There is no sign-in: the API acts as one hard-coded user.</p>
+                        <p lang="en">The main feed combines posts from the user, their friends and any groups the user created. Docker Compose starts the API only when the database is ready, and Bitbucket Pipelines used to deploy it to Heroku. There is no sign-in: the API acts as one hard-coded user.</p>
                     </div>
                     <figure>
                         <div class="box">
@@ -332,8 +333,8 @@
                         <h3><span lang="pl">OCR na sieciach neuronowych</span><span lang="en">Neural-network OCR</span></h3>
                         <p lang="pl">Praca licencjacka, 2022. Dwie sieci U-Net dzielą stronę na wiersze i&nbsp;wyrazy, a&nbsp;trzecia, CRNN, odczytuje słowa. Wytrenowałem wszystkie trzy, ostatnią na 4&nbsp;mln syntetycznych obrazów.</p>
                         <p lang="en">BSc thesis, 2022. Two U-Nets split the page into lines and words, and a third network, a CRNN, reads the words. I trained all three, the last one on 4&nbsp;million synthetic images.</p>
-                        <p lang="pl">Sam napisałem generator wsadowy dla CRNN i&nbsp;ręcznie opisałem zbiory testowe. Kod modeli, skrypt tworzący syntetyczne obrazy i&nbsp;dane uczące dla sieci U-Net wziąłem z&nbsp;otwartych projektów i&nbsp;samouczków. Rozwijany od lat Tesseract wypadł w&nbsp;testach zdecydowanie lepiej; w&nbsp;pracy wyjaśniam dlaczego.</p>
-                        <p lang="en">I wrote the CRNN’s batch generator and annotated the test sets by hand. The model code, the script that made the synthetic images and the U-Nets’ training data come from open-source projects and tutorials. Tesseract, a mature engine, did clearly better in the tests, and the thesis explains why.</p>
+                        <p lang="pl">Sam napisałem generator wsadowy dla CRNN i&nbsp;ręcznie opisałem zbiory testowe. Kod modeli, dane uczące dla sieci U-&NoBreak;Net oraz skrypty, które tworzą syntetyczne obrazy i&nbsp;łączą sieci w&nbsp;jeden program, wziąłem z&nbsp;publicznych repozytoriów i&nbsp;samouczków. Rozwijany od lat Tesseract wypadł w&nbsp;testach zdecydowanie lepiej; w&nbsp;pracy wyjaśniam dlaczego.</p>
+                        <p lang="en">I wrote the CRNN’s batch generator and annotated the test sets by hand. The model code, the U-&NoBreak;Nets’ training data and the scripts that create the synthetic images and join the networks into one program come from public repositories and tutorials. Tesseract, a mature engine, did clearly better in the tests, and the thesis explains why.</p>
                         <p class="proj__links"><a href="https://github.com/damiantomczyszyn/Praca-licencjacka-OCR-CRNN"><span lang="pl">Kod i&nbsp;praca (PDF) na GitHubie</span><span lang="en">Code and thesis (PDF, in Polish) on GitHub</span></a></p>
                     </div>
                     <!-- data-keep: the scanned book is in English in both language versions.
@@ -417,7 +418,7 @@
                         <tr>
                             <th scope="col"><span class="hush"><span lang="pl">Obszar</span><span lang="en">Area</span></span></th>
                             <th scope="col"><span lang="pl">W&nbsp;obecnej pracy</span><span lang="en">In my current job</span></th>
-                            <th scope="col"><span lang="pl">W&nbsp;projektach, homelabie, na studiach i&nbsp;szkoleniach</span><span lang="en">In projects, in my homelab, at university and in training</span></th>
+                            <th scope="col"><span lang="pl">W&nbsp;projektach i&nbsp;homelabie, na studiach i&nbsp;szkoleniach</span><span lang="en">In projects, in my homelab, at university and in training</span></th>
                         </tr>
                     </thead>
                     <tbody>

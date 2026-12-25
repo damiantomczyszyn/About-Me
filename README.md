@@ -26,7 +26,7 @@ Every text exists twice, as a pair of elements with `lang="pl"` and `lang="en"`:
 <span lang="pl">Kontakt</span><span lang="en">Contact</span>
 ```
 
-CSS shows the English half when `<html lang>` is `en` and the Polish half in every other case, so the page is Polish without JavaScript. Text that must stay visible in both versions (the English book quoted in the OCR project) carries `data-keep`. Attributes can't be paired, so `aria-label` and `alt` use `data-label-pl` / `data-label-en` and `data-alt-pl` / `data-alt-en`. The page title and description live in `data-title-*` / `data-description-*` on `<html>`.
+CSS shows the English half when `<html lang>` is `en` and the Polish half in every other case, so the page is Polish without JavaScript. Text that must stay visible in both versions (the English book quoted in the OCR project) carries `data-keep`. Attributes can't be paired, so `aria-label` and `alt` use `data-label-pl` / `data-label-en` and `data-alt-pl` / `data-alt-en`. The page title and description live in `data-title-*` / `data-description-*` on `<html>`. The Polish ones are repeated in `<title>`, `<meta name="description">`, `og:title` and `og:description`, because link previews don't run JavaScript, so change both places.
 
 Rules the content follows:
 
