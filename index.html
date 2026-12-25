@@ -1,168 +1,516 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="pl"
+      data-title-pl="Damian Tomczyszyn – programista .NET / Python"
+      data-title-en="Damian Tomczyszyn – .NET / Python developer"
+      data-description-pl="Programista .NET i Python z Warszawy: API i aplikacje wewnętrzne w C#, integracja danych z PostgreSQL, Oracle i DB2 oraz homelab z Active Directory."
+      data-description-en=".NET and Python developer in Warsaw: internal APIs and applications in C#, data integration across PostgreSQL, Oracle and DB2, and an Active Directory homelab.">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Damian Tomczyszyn | Fullstack Dev & CyberSec</title>
+    <title>Damian Tomczyszyn – programista .NET / Python</title>
+    <meta name="description" content="Programista .NET i Python z Warszawy: API i aplikacje wewnętrzne w C#, integracja danych z PostgreSQL, Oracle i DB2 oraz homelab z Active Directory.">
+    <meta name="author" content="Damian Tomczyszyn">
+    <meta name="theme-color" content="#0f172a">
+    <link rel="alternate" hreflang="pl" href="https://damiantomczyszyn.github.io/About-Me/">
+    <link rel="alternate" hreflang="en" href="https://damiantomczyszyn.github.io/About-Me/?lang=en">
+    <link rel="alternate" hreflang="x-default" href="https://damiantomczyszyn.github.io/About-Me/">
+
+    <meta property="og:type" content="profile">
+    <meta property="og:title" content="Damian Tomczyszyn – programista .NET / Python">
+    <meta property="og:description" content="Programista .NET i Python z Warszawy: API i aplikacje wewnętrzne w C#, integracja danych z PostgreSQL, Oracle i DB2 oraz homelab z Active Directory.">
+    <meta property="og:url" content="https://damiantomczyszyn.github.io/About-Me/">
+    <meta property="og:image" content="https://damiantomczyszyn.github.io/About-Me/img/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Damian Tomczyszyn, programista .NET / Python">
+    <meta property="og:locale" content="pl_PL">
+    <meta property="og:locale:alternate" content="en_GB">
+    <meta property="profile:first_name" content="Damian">
+    <meta property="profile:last_name" content="Tomczyszyn">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="preload" href="fonts/red-hat-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/red-hat-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/red-hat-text-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        // Before first paint: language (?lang=en or the saved choice; Polish by default)
+        // and theme (dark by default, light only if the visitor picked it).
+        (function () {
+            var d = document.documentElement, l = null, t = null;
+            try {
+                l = new URLSearchParams(location.search).get("lang") || localStorage.getItem("dt-lang");
+                t = localStorage.getItem("dt-theme");
+            } catch (e) {}
+            d.lang = String(l).toLowerCase() === "en" ? "en" : "pl";
+            if (t === "light") d.setAttribute("data-theme", "light");
+            d.classList.add("js");
+        })();
+    </script>
+    <script src="js/main.js" defer></script>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Damian Tomczyszyn",
+        "jobTitle": "Informatyk (Backend & Platform Engineer)",
+        "worksFor": { "@type": "GovernmentOrganization", "name": "Narodowy Fundusz Zdrowia", "alternateName": "NFZ" },
+        "url": "https://damiantomczyszyn.github.io/About-Me/",
+        "image": "https://damiantomczyszyn.github.io/About-Me/img/portrait-531.jpg",
+        "email": "mailto:Damian.Tomczyszyn@outlook.my",
+        "address": { "@type": "PostalAddress", "addressLocality": "Warszawa", "addressCountry": "PL" },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Uniwersytet Marii Curie-Skłodowskiej w Lublinie", "alternateName": "Maria Curie-Skłodowska University" },
+        "knowsLanguage": ["pl", "en"],
+        "knowsAbout": ["C#", ".NET", "Python", "JavaScript", "SQL", "PostgreSQL", "Oracle", "DB2", "Linux", "Docker", "Proxmox VE", "Active Directory"],
+        "sameAs": [
+            "https://www.linkedin.com/in/tomczyszyn/",
+            "https://github.com/damiantomczyszyn",
+            "https://gitlab.com/damiantomczyszyn"
+        ]
+    }
+    </script>
 </head>
 <body>
-    <header class="header">
-        <nav class="navbar container">
-            <div class="logo">
-                <i class="fa-solid fa-terminal"></i> ~/damian
+    <a class="skip" href="#main"><span lang="pl">Przejdź do treści</span><span lang="en">Skip to content</span></a>
+
+    <header class="top">
+        <div class="wrap top__in">
+            <a class="brand" href="#top" aria-label="Damian Tomczyszyn, początek strony" data-label-pl="Damian Tomczyszyn, początek strony" data-label-en="Damian Tomczyszyn, back to top">~/damian</a>
+
+            <nav class="nav" aria-label="Nawigacja główna" data-label-pl="Nawigacja główna" data-label-en="Main navigation">
+                <a href="#doswiadczenie"><span lang="pl">Doświadczenie</span><span lang="en">Experience</span></a>
+                <a href="#projekty"><span lang="pl">Projekty</span><span lang="en">Projects</span></a>
+                <a href="#umiejetnosci"><span lang="pl">Umiejętności</span><span lang="en">Skills</span></a>
+                <a href="#kontakt"><span lang="pl">Kontakt</span><span lang="en">Contact</span></a>
+            </nav>
+
+            <div class="tools">
+                <a class="btn btn--small btn--line" href="docs/Damian_Tomczyszyn_CV_Uniwersalne.pdf" target="_blank" rel="noopener"
+                   aria-label="CV w PDF, otwiera się w nowej karcie" data-label-pl="CV w PDF, otwiera się w nowej karcie" data-label-en="CV as a PDF in Polish, opens in a new tab">CV</a>
+                <div class="lang" role="group" aria-label="Język strony" data-label-pl="Język strony" data-label-en="Page language">
+                    <button type="button" data-set-lang="pl" aria-pressed="true" title="Polski">PL</button>
+                    <button type="button" data-set-lang="en" aria-pressed="false" title="English">EN</button>
+                </div>
+                <button type="button" class="theme" data-theme-toggle aria-pressed="false"
+                        aria-label="Jasny motyw" data-label-pl="Jasny motyw" data-label-en="Light theme">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></svg>
+                </button>
             </div>
-            <ul class="nav-links">
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Homelab & Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
+        </div>
     </header>
 
-    <main>
-        <section class="hero container">
-            <div class="hero-content">
-                <h1 class="glitch" data-text="Damian Tomczyszyn">Damian Tomczyszyn</h1>
-                <p class="subtitle">Fullstack Developer (.NET/Python) | IT Administrator | CyberSec Enthusiast</p>
-                <p class="summary">
-                    Jestem inżynierem łączącym świat programowania (C#, Python, JS) z zarządzaniem infrastrukturą IT (Linux, AD, Proxmox). 
-                    Tworzę aplikacje backendowe i widoki fullstack, wdrażam automatyzacje, diagnozuję błędy na środowiskach testowych oraz pasjonuję się cyberbezpieczeństwem.
+    <main id="main">
+        <!-- INTRO -->
+        <section id="top" aria-labelledby="name">
+            <div class="wrap hero__in">
+                <div class="hero__text">
+                    <h1 id="name">Damian Tomczyszyn</h1>
+                    <p class="role">
+                        <span lang="pl">Programista .NET&nbsp;/&nbsp;Python<span class="hush">,</span></span><span lang="en">.NET&nbsp;/&nbsp;Python developer<span class="hush">,</span></span>
+                        <span class="role__city"><span lang="pl">Warszawa</span><span lang="en">Warsaw</span></span>
+                    </p>
+                    <p class="lede" lang="pl">W&nbsp;Narodowym Funduszu Zdrowia tworzę API i&nbsp;aplikacje wewnętrzne w&nbsp;C#/.NET oraz skrypty w&nbsp;Pythonie, które łączą dane z&nbsp;PostgreSQL, Oracle i&nbsp;DB2. Po pracy rozwijam homelab z&nbsp;domeną Active Directory i&nbsp;uczę się bezpieczeństwa IT.</p>
+                    <p class="lede" lang="en">At Poland’s National Health Fund (NFZ), I build APIs and internal applications in C#/.NET, and Python scripts that bring together data from PostgreSQL, Oracle and DB2. Outside work, I run a homelab with an Active Directory domain and I’m learning IT security.</p>
+                    <div class="actions">
+                        <a class="btn" href="docs/Damian_Tomczyszyn_CV_Uniwersalne.pdf" target="_blank" rel="noopener">
+                            <span lang="pl">Zobacz CV (PDF)<span class="hush">, otwiera się w&nbsp;nowej karcie</span></span>
+                            <span lang="en">View CV (PDF, in Polish)<span class="hush">, opens in a new tab</span></span>
+                        </a>
+                        <a class="btn btn--line" href="mailto:Damian.Tomczyszyn@outlook.my"><span lang="pl">Napisz do mnie</span><span lang="en">Email me</span></a>
+                        <span class="actions__links">
+                            <a href="https://github.com/damiantomczyszyn">GitHub</a>
+                            <a href="https://www.linkedin.com/in/tomczyszyn/">LinkedIn</a>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- The portrait has a pure white studio background, so it sits on a white badge without a visible edge. -->
+                <div class="badge">
+                    <picture>
+                        <source type="image/webp" srcset="img/portrait-372.webp 372w, img/portrait-531.webp 531w" sizes="252px">
+                        <img src="img/portrait-531.jpg" width="531" height="496" fetchpriority="high"
+                             alt="Zdjęcie portretowe Damiana Tomczyszyna" data-alt-pl="Zdjęcie portretowe Damiana Tomczyszyna" data-alt-en="Portrait of Damian Tomczyszyn">
+                    </picture>
+                    <dl>
+                        <div>
+                            <dt><span lang="pl">Stanowisko</span><span lang="en">Position</span></dt>
+                            <dd><span lang="pl">Informatyk (Backend &amp;&nbsp;Platform Engineer)</span><span lang="en">IT Specialist (Backend &amp;&nbsp;Platform Engineer)</span></dd>
+                        </div>
+                        <div>
+                            <dt><span lang="pl">Pracodawca</span><span lang="en">Employer</span></dt>
+                            <dd><span lang="pl">Narodowy Fundusz Zdrowia, od&nbsp;06.2025</span><span lang="en">National Health Fund (NFZ), since June&nbsp;2025</span></dd>
+                        </div>
+                        <div>
+                            <dt><span lang="pl">Miasto</span><span lang="en">Location</span></dt>
+                            <dd><span lang="pl">Warszawa</span><span lang="en">Warsaw, Poland</span></dd>
+                        </div>
+                        <div>
+                            <dt><span lang="pl">Otwarty na oferty</span><span lang="en">Open to</span></dt>
+                            <dd><span lang="pl">.NET i&nbsp;Python, DevOps, bezpieczeństwo IT</span><span lang="en">.NET and Python development, DevOps, IT security</span></dd>
+                        </div>
+                        <div>
+                            <dt><span lang="pl">Wykształcenie</span><span lang="en">Education</span></dt>
+                            <dd><span lang="pl">mgr informatyki, UMCS</span><span lang="en">MSc in Computer Science, UMCS</span></dd>
+                        </div>
+                        <div>
+                            <dt><span lang="pl">Języki</span><span lang="en">Languages</span></dt>
+                            <dd><span lang="pl">polski (ojczysty), angielski (B1/B2)</span><span lang="en">Polish (native), English (B1/B2)</span></dd>
+                        </div>
+                    </dl>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXPERIENCE -->
+        <section class="sec wrap" id="doswiadczenie" aria-labelledby="exp-title">
+            <h2 id="exp-title"><span lang="pl">Doświadczenie</span><span lang="en">Experience</span></h2>
+            <div class="sec__body">
+                <article class="job">
+                    <p class="when"><span lang="pl">06.2025&nbsp;– obecnie</span><span lang="en">June 2025&nbsp;– present</span></p>
+                    <div>
+                        <h3><span lang="pl">Informatyk (Backend &amp; Platform Engineer)</span><span lang="en">IT Specialist (Backend &amp; Platform Engineer)</span></h3>
+                        <p class="job__org"><span lang="pl">Narodowy Fundusz Zdrowia (NFZ), Warszawa</span><span lang="en">Poland’s National Health Fund (NFZ), Warsaw</span></p>
+
+                        <!-- Hidden from screen readers: the "Dane" paragraph below says the same in words. -->
+                        <div class="flow" aria-hidden="true">
+                            <ul>
+                                <li class="node">PostgreSQL</li>
+                                <li class="node">Oracle</li>
+                                <li class="node">DB2</li>
+                            </ul>
+                            <svg viewBox="0 0 48 120" preserveAspectRatio="none"><path d="M0 18H24V102H0M0 60H48"/></svg>
+                            <p class="node"><strong>Python</strong> Pandas, SQLAlchemy</p>
+                        </div>
+
+                        <div class="duties">
+                            <div>
+                                <h4><span lang="pl">Aplikacje wewnętrzne</span><span lang="en">Internal applications</span></h4>
+                                <p lang="pl">Projektuję API w&nbsp;<b>C# (.NET)</b> oraz buduję interfejsy (widoki <b>Razor</b>, <b>JavaScript</b>) dla systemów i&nbsp;aplikacji wewnętrznych. Odpowiadam też za utrzymanie tych aplikacji.</p>
+                                <p lang="en">I design APIs in <b>C# (.NET)</b> and build interfaces (<b>Razor</b> views, <b>JavaScript</b>) for internal systems and applications. I also maintain those applications.</p>
+                            </div>
+                            <div>
+                                <h4><span lang="pl">Dane</span><span lang="en">Data</span></h4>
+                                <p lang="pl">Piszę skrypty w&nbsp;<b>Pythonie</b> (Pandas, SQLAlchemy), które przetwarzają i&nbsp;łączą dane z&nbsp;<b>PostgreSQL</b>, <b>Oracle</b> i&nbsp;<b>DB2</b>, zastępując powtarzalną ręczną pracę. Procesy bazodanowe automatyzuję za pomocą <b>pgAgenta</b>.</p>
+                                <p lang="en">I write <b>Python</b> scripts (Pandas, SQLAlchemy) that process and combine data from <b>PostgreSQL</b>, <b>Oracle</b> and <b>DB2</b>, replacing repetitive manual work. I automate database jobs with <b>pgAgent</b>.</p>
+                            </div>
+                            <div>
+                                <h4><span lang="pl">Serwery testowe</span><span lang="en">Test servers</span></h4>
+                                <p lang="pl">Zarządzam konfiguracją i&nbsp;wdrażam poprawki na serwerach testowych (<b>Linux Red&nbsp;Hat</b>). Usługi testowe uruchamiam w&nbsp;<b>Dockerze</b>.</p>
+                                <p lang="en">I manage configuration and deploy fixes on test servers (<b>Red&nbsp;Hat Linux</b>), and run test services in <b>Docker</b>.</p>
+                            </div>
+                            <div>
+                                <h4><span lang="pl">Błędy i&nbsp;spójność danych</span><span lang="en">Bugs and data consistency</span></h4>
+                                <p lang="pl">Szukam w&nbsp;logach przyczyn błędów, analizuję problemy i&nbsp;sprawdzam, czy dane z&nbsp;różnych źródeł się zgadzają.</p>
+                                <p lang="en">I trace errors through logs, analyse problems and check that data matches across sources.</p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <h3 class="sub"><span lang="pl">Studia i&nbsp;praktyki</span><span lang="en">Education and internship</span></h3>
+                <ul class="rows" role="list">
+                    <li>
+                        <p class="when">2022–⁠2024</p>
+                        <div>
+                            <h4><span lang="pl">Studia magisterskie, informatyka</span><span lang="en">MSc in Computer Science</span></h4>
+                            <p lang="pl">Uniwersytet Marii Curie-Skłodowskiej w&nbsp;Lublinie, specjalność deweloperska (programistyczna).</p>
+                            <p lang="en">Maria Curie-Skłodowska University (UMCS), Lublin, software development track.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <p class="when">2019–⁠2022</p>
+                        <div>
+                            <h4><span lang="pl">Studia licencjackie, informatyka</span><span lang="en">BSc in Computer Science</span></h4>
+                            <p lang="pl">Uniwersytet Marii Curie-Skłodowskiej w&nbsp;Lublinie. Praca: „Zastosowanie sztucznych sieci neuronowych do rozpoznawania pisma” (<a href="#projekt-ocr">opis projektu</a>).</p>
+                            <p lang="en">Maria Curie-Skłodowska University (UMCS), Lublin. Thesis: “Application of artificial neural networks for text recognition” (<a href="#projekt-ocr">about the project</a>).</p>
+                        </div>
+                    </li>
+                    <li>
+                        <p class="when">2020–⁠2021</p>
+                        <div>
+                            <h4><span lang="pl">Praktyki</span><span lang="en">Internship</span></h4>
+                            <p lang="pl">JB Multimedia, Biała Podlaska. Firma IT: sprzęt komputerowy i&nbsp;usługi informatyczne.</p>
+                            <p lang="en">JB Multimedia, Biała Podlaska. A computer hardware and IT services company.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section class="band" id="projekty" aria-labelledby="projects-title">
+            <div class="wrap">
+                <h2 id="projects-title"><span lang="pl">Projekty</span><span lang="en">Projects</span></h2>
+
+                <!-- Homelab: solid line = built, dashed = planned -->
+                <article class="proj" id="projekt-homelab">
+                    <div class="proj__text">
+                        <h3><span lang="pl">Homelab z&nbsp;domeną Active Directory</span><span lang="en">Homelab with an Active Directory domain</span></h3>
+                        <p lang="pl">Własna domena Windows na serwerze Proxmox&nbsp;VE. Zarządzam w&nbsp;niej logowaniem, zasadami grupy i&nbsp;uprawnieniami, a&nbsp;rozproszone urządzenia łączę siecią Tailscale.</p>
+                        <p lang="en">My own Windows domain on a Proxmox&nbsp;VE server, where I manage sign-in, Group Policy and permissions. Tailscale connects my devices in different locations.</p>
+                        <p lang="pl">Następny krok to automatyczne postawienie <a href="https://github.com/Orange-Cyberdefense/GOAD">GOAD</a>, laboratorium z&nbsp;celowo zostawionymi lukami, w&nbsp;którym ćwiczy się ataki na Active Directory.</p>
+                        <p lang="en">The next step is an automated build of <a href="https://github.com/Orange-Cyberdefense/GOAD">GOAD</a>, a deliberately vulnerable lab for practising attacks on Active Directory.</p>
+                    </div>
+                    <figure data-live>
+                        <div class="box">
+                            <p class="box__name">Proxmox&nbsp;VE</p>
+                            <div class="box__grid">
+                                <div class="node">
+                                    <strong>Windows Server 2022/2025</strong>
+                                    <span lang="pl">domena Active Directory: logowanie, zasady grupy (GPO), uprawnienia (RBAC)</span>
+                                    <span lang="en">Active Directory domain: sign-in, Group Policy (GPO), role-based permissions (RBAC)</span>
+                                </div>
+                                <div class="node node--planned">
+                                    <strong>GOAD <em><span lang="pl">w&nbsp;planach</span><span lang="en">planned</span></em></strong>
+                                    <span lang="pl">Infrastructure as Code: Packer, Terraform i&nbsp;Ansible</span>
+                                    <span lang="en">Infrastructure as Code: Packer, Terraform and Ansible</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mesh">
+                            <svg viewBox="0 0 240 108" aria-hidden="true">
+                                <path class="mesh__line" d="M33 0V54M120 0V54M207 0V54M47 65H106M134 65H193M33 76C33 112 207 112 207 76"/>
+                                <rect x="19" y="54" width="28" height="22" rx="4"/><rect x="106" y="54" width="28" height="22" rx="4"/><rect x="193" y="54" width="28" height="22" rx="4"/>
+                                <circle class="pulse pulse--1" r="3.5"/><circle class="pulse pulse--2" r="3.5"/><circle class="pulse pulse--3" r="3.5"/>
+                            </svg>
+                            <p><strong>Tailscale</strong> <span lang="pl">sieć mesh VPN między urządzeniami</span><span lang="en">a mesh VPN between devices</span></p>
+                        </div>
+                        <figcaption><span lang="pl">Linia ciągła: zbudowane. Przerywana: w&nbsp;planach.</span><span lang="en">Solid line: built. Dashed: planned.</span></figcaption>
+                    </figure>
+                </article>
+
+                <!-- .NET API: the endpoint list is copied from the controllers.
+                     Repository link to be added here later, as in the OCR project below (.proj__links). -->
+                <article class="proj" id="projekt-api">
+                    <div class="proj__text">
+                        <h3><span lang="pl">API serwisu społecznościowego w&nbsp;.NET</span><span lang="en">Social network API in .NET</span></h3>
+                        <p lang="pl">Projekt studencki z&nbsp;2022 roku, robiony w&nbsp;czteroosobowym zespole. Byłem jedną z&nbsp;dwóch osób od backendu, zajmowałem się też testami.</p>
+                        <p lang="en">A 2022 student project by a team of four. I was one of two backend developers and also worked on testing.</p>
+                        <p lang="pl">Główny feed zbiera posty użytkownika, jego znajomych i&nbsp;grup, które założył. Docker Compose uruchamia API dopiero wtedy, gdy baza jest gotowa, a&nbsp;na Heroku wdrażał je Bitbucket Pipelines. Logowania nie ma: API działa w&nbsp;imieniu jednego użytkownika wpisanego w&nbsp;kod.</p>
+                        <p lang="en">The main feed combines a user’s own posts with those of their friends and of the groups they created. Docker Compose starts the API only once the database is ready, and Bitbucket Pipelines deployed it to Heroku. There is no sign-in: the API acts as one hard-coded user.</p>
+                    </div>
+                    <figure>
+                        <div class="box">
+                            <p class="box__name">ASP.NET Core 6</p>
+                            <ul class="routes" role="list">
+                                <li><b>GET</b> <code>/posts/main-feed</code></li>
+                                <li><b>GET</b> <code>/posts/profile/<i>{userId}</i></code></li>
+                                <li><b>POST</b> <code>/posts</code></li>
+                                <li><b>PUT</b> <code>/posts/<i>{id}</i></code></li>
+                                <li><b>DELETE</b> <code>/posts/<i>{id}</i></code></li>
+                                <li class="gap"><b>POST</b> <code>/comments</code></li>
+                                <li><b>PUT</b> <code>/comments/<i>{id}</i></code></li>
+                                <li><b>DELETE</b> <code>/comments/<i>{id}</i></code></li>
+                                <li class="gap"><b>GET</b> <code>/groups/list</code></li>
+                                <li><b>GET</b> <code>/groups/profile/<i>{userId}</i></code></li>
+                                <li><b>POST</b> <code>/groups</code></li>
+                                <li><b>PUT</b> <code>/groups/<i>{id}</i></code></li>
+                                <li><b>DELETE</b> <code>/groups/<i>{id}</i></code></li>
+                                <li class="gap"><b>GET</b> <code>/users/me</code></li>
+                                <li><b>GET</b> <code>/users/<i>{userId}</i></code></li>
+                            </ul>
+                        </div>
+                        <p class="wire">EF Core</p>
+                        <p class="node node--db">
+                            <svg viewBox="0 0 28 32" aria-hidden="true"><path d="M2 6v20c0 2.2 5.4 4 12 4s12-1.800 12-4V6"/><ellipse cx="14" cy="6" rx="12" ry="4"/><path d="M2 16c0 2.200 5.400 4 12 4s12-1.800 12-4"/></svg>
+                            <strong>MySQL</strong> <span lang="pl">16&nbsp;tabel</span><span lang="en">16&nbsp;tables</span>
+                        </p>
+                        <figcaption><span lang="pl">Komplet 15 endpointów z&nbsp;kodu projektu.</span><span lang="en">All 15 endpoints from the project’s code.</span></figcaption>
+                    </figure>
+                </article>
+
+                <!-- OCR: genuine test input and the program's genuine output, i.e. the network's
+                     reading after the spell-checker in RecognizeWord.py
+                     (program/OCR/Test_scan/recognized_texts.txt in the thesis repository). -->
+                <article class="proj" id="projekt-ocr">
+                    <div class="proj__text">
+                        <h3><span lang="pl">OCR na sieciach neuronowych</span><span lang="en">Neural-network OCR</span></h3>
+                        <p lang="pl">Praca licencjacka, 2022. Dwie sieci U-Net dzielą stronę na wiersze i&nbsp;wyrazy, a&nbsp;trzecia, CRNN, odczytuje słowa. Wytrenowałem wszystkie trzy, ostatnią na 4&nbsp;mln syntetycznych obrazów.</p>
+                        <p lang="en">BSc thesis, 2022. Two U-Nets split the page into lines and words, and a third network, a CRNN, reads the words. I trained all three, the last one on 4&nbsp;million synthetic images.</p>
+                        <p lang="pl">Sam napisałem generator wsadowy dla CRNN i&nbsp;ręcznie opisałem zbiory testowe. Kod modeli, skrypt tworzący syntetyczne obrazy i&nbsp;dane uczące dla sieci U-Net wziąłem z&nbsp;otwartych projektów i&nbsp;samouczków. Rozwijany od lat Tesseract wypadł w&nbsp;testach zdecydowanie lepiej; w&nbsp;pracy wyjaśniam dlaczego.</p>
+                        <p lang="en">I wrote the CRNN’s batch generator and annotated the test sets by hand. The model code, the script that made the synthetic images and the U-Nets’ training data come from open-source projects and tutorials. Tesseract, a mature engine, did clearly better in the tests, and the thesis explains why.</p>
+                        <p class="proj__links"><a href="https://github.com/damiantomczyszyn/Praca-licencjacka-OCR-CRNN"><span lang="pl">Kod i&nbsp;praca (PDF) na GitHubie</span><span lang="en">Code and thesis (PDF, in Polish) on GitHub</span></a></p>
+                    </div>
+                    <!-- data-keep: the scanned book is in English in both language versions.
+                         Phones get the same scan broken once between words, so it stays readable. -->
+                    <figure>
+                        <ol class="paper" role="list">
+                            <li lang="en" data-keep>
+                                <picture>
+                                    <source media="(max-width: 40em)" srcset="img/ocr-line-1-m.png" width="440" height="100">
+                                    <img src="img/ocr-line-1.png" width="602" height="47" alt="“What do you want at such an hour?”">
+                                </picture>
+                                <p><mark>or</mark>what do you want at such <mark>in hours</mark></p>
+                            </li>
+                            <li lang="en" data-keep>
+                                <picture>
+                                    <source media="(max-width: 40em)" srcset="img/ocr-line-2-m.png" width="440" height="100">
+                                    <img src="img/ocr-line-2.png" width="872" height="47" alt="“Would you be kind enough to give me a little bread?”">
+                                </picture>
+                                <p>would you be kind enough to give me a little <mark>breeds</mark></p>
+                            </li>
+                            <li lang="en" data-keep>
+                                <picture>
+                                    <source media="(max-width: 40em)" srcset="img/ocr-line-3-m.png" width="440" height="98">
+                                    <img src="img/ocr-line-3.png" width="872" height="46" alt="“Wait there, I will be back directly,” said the little old">
+                                </picture>
+                                <p>wait there <mark>1</mark> will be back directly said the little old</p>
+                            </li>
+                        </ol>
+                        <figcaption>
+                            <span lang="pl">Skan wydania „Pinokia” z&nbsp;1916&nbsp;r., a&nbsp;pod każdym wierszem wynik programu: odczyt sieci po automatycznej korekcie pisowni. Podkreślone są błędy; giną też wielkie litery i&nbsp;interpunkcja.</span>
+                            <span lang="en">A scan of a 1916 edition of “Pinocchio”, with the program’s output under each line: the network’s reading after an automatic spell check. Errors are underlined; capitals and punctuation are lost too.</span>
+                        </figcaption>
+                    </figure>
+                </article>
+
+                <h3 class="sub"><span lang="pl">Mniejsze projekty</span><span lang="en">Smaller projects</span></h3>
+                <ul class="rows rows--wide" role="list">
+                    <!-- Repository link to be added later: wrap the title in <a>, as in the next items. -->
+                    <li>
+                        <p class="when">2023–⁠2024</p>
+                        <div>
+                            <h4><span lang="pl">Nawadnianie sterowane prognozą pogody</span><span lang="en">Forecast-driven irrigation</span></h4>
+                            <p lang="pl">Prototyp sterownika na ESP8266 (C++), który na podstawie prognozy i&nbsp;odczytów z&nbsp;czujników ma decydować, czy podlewać. Algorytm sprawdziłem na danych historycznych ze 151&nbsp;dni; sterowania na żywo nie dokończyłem.</p>
+                            <p lang="en">A prototype ESP8266 controller (C++) meant to decide from the forecast and sensor readings whether to turn the watering on. I tested the algorithm on 151&nbsp;days of historical data; live control is unfinished.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <p class="when">2023</p>
+                        <div>
+                            <h4><a href="https://github.com/damiantomczyszyn/bookstore-spring"><span lang="pl">Księgarnia internetowa</span><span lang="en">Online bookshop</span></a></h4>
+                            <p lang="pl">Sklep w&nbsp;Spring Boot 3 (Java) z&nbsp;koszykiem, zamówieniami i&nbsp;panelem administratora. MySQL działa w&nbsp;Dockerze.</p>
+                            <p lang="en">A Spring Boot 3 (Java) shop with a basket, orders and an admin panel. MySQL runs in Docker.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <p class="when">2023</p>
+                        <div>
+                            <h4><a href="https://gitlab.com/damiantomczyszyn/komunikator"><span lang="pl">Komunikator klient–serwer</span><span lang="en">Client–server chat</span></a></h4>
+                            <p lang="pl">Wielowątkowy serwer TCP w&nbsp;Javie, który rozsyła wiadomości do wszystkich połączonych użytkowników, i&nbsp;okienkowy klient w&nbsp;Swingu.</p>
+                            <p lang="en">A multithreaded TCP server in Java that broadcasts messages to everyone connected, and a Swing desktop client.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <p class="when">2021</p>
+                        <div>
+                            <h4><a href="https://github.com/damiantomczyszyn/Systemy-Wbudowane"><span lang="pl">Zegar na mikrokontrolerze 8051</span><span lang="en">Digital clock on an 8051 microcontroller</span></a></h4>
+                            <p lang="pl">Projekt zaliczeniowy w&nbsp;C: wyświetlacz odświeżany w&nbsp;przerwaniach, polecenia przez port szeregowy i&nbsp;ich historia na LCD.</p>
+                            <p lang="en">University coursework in C: an interrupt-driven display, commands over a serial port and their history on an LCD.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- SKILLS. First column: used in the current job, per the CV. -->
+        <section class="sec wrap" id="umiejetnosci" aria-labelledby="skills-title">
+            <h2 id="skills-title"><span lang="pl">Umiejętności</span><span lang="en">Skills</span></h2>
+            <div class="sec__body">
+                <table class="skills">
+                    <thead>
+                        <tr>
+                            <th scope="col"><span class="hush"><span lang="pl">Obszar</span><span lang="en">Area</span></span></th>
+                            <th scope="col"><span lang="pl">W&nbsp;obecnej pracy</span><span lang="en">In my current job</span></th>
+                            <th scope="col"><span lang="pl">W&nbsp;projektach, homelabie, na studiach i&nbsp;szkoleniach</span><span lang="en">In projects, in my homelab, at university and in training</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row"><span lang="pl">Programowanie</span><span lang="en">Programming</span></th>
+                            <td>C#&nbsp;/&nbsp;.NET, Razor, JavaScript, Python</td>
+                            <td>Java (Spring Boot), C, C++, Bash, PowerShell, Git</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><span lang="pl">Dane</span><span lang="en">Data</span></th>
+                            <td>SQL, PostgreSQL, Oracle, DB2, pgAgent, Pandas, SQLAlchemy</td>
+                            <td>MySQL, Entity Framework Core</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><span lang="pl">Infrastruktura</span><span lang="en">Infrastructure</span></th>
+                            <td>Linux (Red&nbsp;Hat), Docker</td>
+                            <td>Proxmox&nbsp;VE, Windows Server, Active Directory (GPO, RBAC), Tailscale</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><span lang="pl">Sieci i&nbsp;bezpieczeństwo</span><span lang="en">Networking and security</span></th>
+                            <td class="none"><span class="hush"><span lang="pl">brak</span><span lang="en">none</span></span></td>
+                            <td><span lang="pl">TCP/IP, DNS, Wazuh (SIEM), hardening, bezpieczeństwo Active Directory i&nbsp;aplikacji webowych</span><span lang="en">TCP/IP, DNS, Wazuh (SIEM), hardening, Active Directory and web application security</span></td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><span lang="pl">Systemy wbudowane</span><span lang="en">Embedded systems</span></th>
+                            <td class="none"><span class="hush"><span lang="pl">brak</span><span lang="en">none</span></span></td>
+                            <td>ESP32, ESP8266, Arduino, PlatformIO, Raspberry&nbsp;Pi, 8051</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><span lang="pl">Uczenie maszynowe i&nbsp;AI</span><span lang="en">Machine learning and&nbsp;AI</span></th>
+                            <td class="none"><span class="hush"><span lang="pl">brak</span><span lang="en">none</span></span></td>
+                            <td><span lang="pl">TensorFlow, Keras, OpenCV, agenci AI (Claude) do diagnozowania problemów z&nbsp;infrastrukturą</span><span lang="en">TensorFlow, Keras, OpenCV, AI agents (Claude) for infrastructure troubleshooting</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3 class="sub"><span lang="pl">Szkolenia</span><span lang="en">Training</span></h3>
+                <ul class="rows" role="list">
+                    <li>
+                        <p class="when">Securitum</p>
+                        <div>
+                            <h4><a href="https://sklep.securitum.pl/active-directory-master">Active Directory Master</a></h4>
+                            <p lang="pl">Ofensywne bezpieczeństwo Active Directory.</p>
+                            <p lang="en">Offensive Active Directory security.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <p class="when">Sekurak</p>
+                        <div>
+                            <h4><span lang="pl">Cyberbezpieczeństwo aplikacji webowych</span><span lang="en">Web application security</span></h4>
+                            <p lang="pl">Szkolenia w&nbsp;latach 2022–⁠2025.</p>
+                            <p lang="en">Training courses, 2022–⁠2025.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <p class="when">NFZ</p>
+                        <div>
+                            <h4><span lang="pl">Ochrona danych osobowych i&nbsp;bezpieczeństwo informacji</span><span lang="en">Personal data protection and information security</span></h4>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section class="band" id="kontakt" aria-labelledby="contact-title">
+            <div class="wrap">
+                <h2 id="contact-title"><span lang="pl">Kontakt</span><span lang="en">Contact</span></h2>
+                <p class="mail">
+                    <a href="mailto:Damian.Tomczyszyn@outlook.my">Damian.Tomczyszyn<wbr>@outlook.my</a>
+                    <button type="button" class="copy" data-copy="Damian.Tomczyszyn@outlook.my" hidden>
+                        <span lang="pl">Kopiuj</span><span lang="en">Copy</span><span class="hush"><span lang="pl"> adres e-mail</span><span lang="en"> email address</span></span>
+                    </button>
                 </p>
-                <div class="hero-actions">
-                    <a href="#contact" class="btn btn-primary">Kontakt</a>
-                    <a href="docs/Damian_Tomczyszyn_CV_Uniwersalne.pdf" target="_blank" class="btn btn-secondary"><i class="fa-solid fa-download"></i> Pobierz CV</a>
-                </div>
-            </div>
-            <div class="hero-image">
-                <img src="img/profile.jpg" alt="Damian Tomczyszyn">
-            </div>
-        </section>
-
-        <section id="about" class="about container section-padding">
-            <div class="section-title">
-                <h2><i class="fa-solid fa-user-astronaut"></i> O mnie</h2>
-            </div>
-            <div class="about-text">
-                <p>
-                    Posiadam tytuł magistra informatyki (UMCS). Na co dzień pracuję w NFZ jako Backend & Platform Engineer. 
-                    Odpowiadam tam za rozwój aplikacji — projektuję REST API w technologii <strong>C# (.NET)</strong>, buduję widoki w technologii <strong>Razor</strong> i ożywiam je za pomocą <strong>JavaScriptu</strong>.
-                </p>
-                <p>
-                    Moją drugą wielką pasją jest infrastruktura i automatyzacja. Aktywnie wdrażam skrypty w języku Python i Bash, które eliminują pracę manualną. Zarządzam konfiguracją oraz z sukcesami diagnozuję incydenty i błędy na serwerach testowych i wewnętrznych (Linux). 
-                    Ponadto stale rozwijam kompetencje w obszarze bezpieczeństwa (szkolenia Sekurak, własny SOC i Homelab).
-                </p>
-            </div>
-        </section>
-
-        <section id="skills" class="skills container section-padding">
-            <div class="section-title">
-                <h2><i class="fa-solid fa-code"></i> Technologie i Umiejętności</h2>
-            </div>
-            <div class="skills-grid">
-                <div class="skill-category">
-                    <h3>Programowanie i Fullstack</h3>
-                    <div class="tags">
-                        <span class="tag">C# & .NET</span>
-                        <span class="tag">JavaScript</span>
-                        <span class="tag">Razor Views</span>
-                        <span class="tag">Python</span>
-                        <span class="tag">Bash & PowerShell</span>
-                        <span class="tag">Git (Bitbucket)</span>
-                    </div>
-                </div>
-                <div class="skill-category">
-                    <h3>Infrastruktura i Wirtualizacja</h3>
-                    <div class="tags">
-                        <span class="tag">Linux (RedHat)</span>
-                        <span class="tag">Windows Server</span>
-                        <span class="tag">Proxmox VE</span>
-                        <span class="tag">Docker</span>
-                        <span class="tag">Active Directory</span>
-                    </div>
-                </div>
-                <div class="skill-category">
-                    <h3>Bazy Danych i AI</h3>
-                    <div class="tags">
-                        <span class="tag">SQLAlchemy & Pandas</span>
-                        <span class="tag">PostgreSQL & pgAgent</span>
-                        <span class="tag">Oracle & DB2</span>
-                        <span class="tag">Claude AI / AI Agents</span>
-                    </div>
-                </div>
-                <div class="skill-category">
-                    <h3>Sieci i Bezpieczeństwo</h3>
-                    <div class="tags">
-                        <span class="tag">Tailscale (SDN/VPN)</span>
-                        <span class="tag">TCP/IP & DNS</span>
-                        <span class="tag">Wazuh (SIEM)</span>
-                        <span class="tag">Hardening</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="projects" class="projects container section-padding">
-            <div class="section-title">
-                <h2><i class="fa-solid fa-server"></i> Projekty i Doświadczenie</h2>
-            </div>
-            <div class="project-cards">
-                <div class="card">
-                    <div class="card-icon"><i class="fa-solid fa-laptop-code"></i></div>
-                    <h3>Fullstack Development (.NET/JS)</h3>
-                    <p>Tworzenie i rozwój aplikacji wewnętrznych dla NFZ. Pisanie wydajnego API w języku C# oraz implementacja interaktywnych interfejsów użytkownika z wykorzystaniem widoków Razor i czystego JavaScriptu. Zarządzanie konfiguracją na środowiskach testowych.</p>
-                    <div class="card-tech">
-                        <span>C#</span><span>.NET</span><span>JavaScript</span><span>Razor</span>
-                    </div>
-                </div>
-                <div class="card">
-                    <div class="card-icon"><i class="fa-solid fa-server"></i></div>
-                    <h3>Proxmox, AD & Tailscale (Homelab)</h3>
-                    <p>Zarządzam własną domeną Active Directory opartą na Windows Server 2022/2025, postawioną na hypervisorze Proxmox VE. Całość spięta jest siecią mesh VPN przy użyciu Tailscale. Ukończony kurs "Active Directory Master" (Securitum).</p>
-                    <div class="card-tech">
-                        <span>Proxmox</span><span>Active Directory</span><span>Tailscale</span>
-                    </div>
-                </div>
-                <div class="card">
-                    <div class="card-icon"><i class="fa-solid fa-rocket"></i></div>
-                    <h3>Roadmap: IaC & AI Automation</h3>
-                    <p>Rozwój infrastruktury jako kodu (Terraform, Packer, Ansible) do automatycznego provisioningu środowiska <i>Game of Active Directory (GOAD)</i> w Proxmoxie. W codziennej pracy intensywnie wspomagam się agentowymi modelami AI (Claude, Antigravity).</p>
-                    <div class="card-tech">
-                        <span>Terraform</span><span>Ansible</span><span>Claude AI</span><span>Python</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="contact" class="contact container section-padding">
-            <div class="section-title">
-                <h2><i class="fa-solid fa-envelope"></i> Kontakt</h2>
-            </div>
-            <div class="contact-content">
-                <p>Jestem otwarty na wyzwania w rolach związanych z programowaniem, DevOps oraz Cyberbezpieczeństwem.</p>
-                <div class="contact-methods">
-                    <a href="mailto:Damian.Tomczyszyn@outlook.my" class="contact-item">
-                        <i class="fa-solid fa-at"></i> Damian.Tomczyszyn@outlook.my
-                    </a>
-                    <a href="tel:+48730775485" class="contact-item">
-                        <i class="fa-solid fa-phone"></i> +48 730 775 485
-                    </a>
-                </div>
-                <div class="social-links">
-                    <a href="https://www.linkedin.com/in/tomczyszyn/" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-                    <a href="https://github.com/damiantomczyszyn" target="_blank" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-                    <a href="https://gitlab.com/damiantomczyszyn" target="_blank" aria-label="GitLab"><i class="fa-brands fa-gitlab"></i></a>
-                </div>
+                <ul class="links" role="list">
+                    <li><a href="tel:+48730775485">+48 730 775 485</a></li>
+                    <li><a href="https://www.linkedin.com/in/tomczyszyn/">LinkedIn</a></li>
+                    <li><a href="https://github.com/damiantomczyszyn">GitHub</a></li>
+                    <li><a href="https://gitlab.com/damiantomczyszyn">GitLab</a></li>
+                    <li><a href="docs/Damian_Tomczyszyn_CV_Uniwersalne.pdf" target="_blank" rel="noopener"><span lang="pl">CV (PDF)<span class="hush">, otwiera się w&nbsp;nowej karcie</span></span><span lang="en">CV (PDF, in Polish)<span class="hush">, opens in a new tab</span></span></a></li>
+                </ul>
+                <p class="hush" role="status" id="copy-status"></p>
             </div>
         </section>
     </main>
 
-    <footer>
-        <div class="container">
-            <p>&copy; 2026 Damian Tomczyszyn. Zbudowane z wykorzystaniem najlepszych praktyk inżynierskich.</p>
+    <footer class="foot">
+        <div class="wrap">
+            <p>© 2026 Damian Tomczyszyn</p>
+            <p>
+                <span lang="pl">Bez plików cookie i&nbsp;narzędzi analitycznych. <a href="https://github.com/damiantomczyszyn/About-Me">Kod strony</a></span>
+                <span lang="en">No cookies, no analytics. <a href="https://github.com/damiantomczyszyn/About-Me">Source code</a></span>
+            </p>
         </div>
     </footer>
 </body>
