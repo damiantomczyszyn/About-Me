@@ -675,7 +675,7 @@ figcaption {
   line-height: 1.5;
 }
 
-/* Smaller projects: two columns once there is room for them */
+/* Other projects: two columns once there is room for them */
 @media (min-width: 63.76em) {
   .rows--wide {
     display: grid;

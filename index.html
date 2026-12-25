@@ -66,7 +66,7 @@
         "address": { "@type": "PostalAddress", "addressLocality": "Warszawa", "addressCountry": "PL" },
         "alumniOf": { "@type": "CollegeOrUniversity", "name": "Uniwersytet Marii Curie-Skłodowskiej w Lublinie", "alternateName": "Maria Curie-Skłodowska University" },
         "knowsLanguage": ["pl", "en"],
-        "knowsAbout": ["C#", ".NET", "Python", "JavaScript", "SQL", "PostgreSQL", "Oracle", "DB2", "Linux", "Docker", "Proxmox VE", "Active Directory"],
+        "knowsAbout": ["C#", ".NET", "Python", "JavaScript", "Bash", "Git", "SQL", "PostgreSQL", "Oracle", "DB2", "Linux", "Docker", "Proxmox VE", "Active Directory"],
         "sameAs": [
             "https://www.linkedin.com/in/tomczyszyn/",
             "https://github.com/damiantomczyszyn",
@@ -201,8 +201,8 @@
                             </div>
                             <div>
                                 <h4><span lang="pl">Serwery testowe</span><span lang="en">Test servers</span></h4>
-                                <p lang="pl">Zarządzam konfiguracją i&nbsp;wdrażam poprawki na serwerach testowych (<b>Linux Red&nbsp;Hat</b>). Usługi testowe uruchamiam w&nbsp;<b>Dockerze</b>.</p>
-                                <p lang="en">I manage configuration and deploy fixes on test servers (<b>Red&nbsp;Hat Linux</b>), and run test services in <b>Docker</b>.</p>
+                                <p lang="pl">Zarządzam konfiguracją i&nbsp;wdrażam poprawki na serwerach testowych (<b>Linux Red&nbsp;Hat</b>), a&nbsp;rutynowe zadania automatyzuję w&nbsp;<b>Bashu</b>. Usługi testowe uruchamiam w&nbsp;<b>Dockerze</b>.</p>
+                                <p lang="en">I manage configuration and deploy fixes on test servers (<b>Red&nbsp;Hat Linux</b>) and automate routine tasks in <b>Bash</b>. I run test services in <b>Docker</b>.</p>
                             </div>
                             <div>
                                 <h4><span lang="pl">Błędy i&nbsp;spójność danych</span><span lang="en">Bugs and data consistency</span></h4>
@@ -219,8 +219,8 @@
                         <p class="when">2022–⁠2024</p>
                         <div>
                             <h4><span lang="pl">Studia magisterskie, informatyka</span><span lang="en">MSc in Computer Science</span></h4>
-                            <p lang="pl">Uniwersytet Marii Curie-Skłodowskiej w&nbsp;Lublinie, specjalność deweloperska (programistyczna).</p>
-                            <p lang="en">Maria Curie-Skłodowska University (UMCS), Lublin, software development track.</p>
+                            <p lang="pl">Uniwersytet Marii Curie-Skłodowskiej w&nbsp;Lublinie, specjalność deweloperska (programistyczna). Praca o&nbsp;nawadnianiu sterowanym prognozą pogody (<a href="#projekt-nawadnianie">opis projektu</a>).</p>
+                            <p lang="en">Maria Curie-Skłodowska University (UMCS), Lublin, software development track. Thesis on forecast-driven irrigation (<a href="#projekt-nawadnianie">about the project</a>).</p>
                         </div>
                     </li>
                     <li>
@@ -292,8 +292,8 @@
                         <h3><span lang="pl">API serwisu społecznościowego w&nbsp;.NET</span><span lang="en">Social network API in .NET</span></h3>
                         <p lang="pl">Projekt studencki z&nbsp;2022 roku, robiony w&nbsp;czteroosobowym zespole. Byłem jedną z&nbsp;dwóch osób od backendu, zajmowałem się też testami.</p>
                         <p lang="en">A 2022 student project by a team of four. I was one of two backend developers and also worked on testing.</p>
-                        <p lang="pl">Główny feed zbiera posty użytkownika, jego znajomych i&nbsp;grup, które założył. Docker Compose uruchamia API dopiero wtedy, gdy baza jest gotowa, a&nbsp;na Heroku wdrażał je Bitbucket Pipelines. Logowania nie ma: API działa w&nbsp;imieniu jednego użytkownika wpisanego w&nbsp;kod.</p>
-                        <p lang="en">The main feed combines posts from the user, their friends and any groups the user created. Docker Compose starts the API only when the database is ready, and Bitbucket Pipelines used to deploy it to Heroku. There is no sign-in: the API acts as one hard-coded user.</p>
+                        <p lang="pl">Główny feed zbiera posty użytkownika, jego znajomych i&nbsp;grup, które założył. Docker Compose uruchamia API dopiero wtedy, gdy baza jest gotowa, a&nbsp;na Heroku wdrażał je Bitbucket Pipelines.</p>
+                        <p lang="en">The main feed combines posts from the user, their friends and any groups the user created. Docker Compose starts the API only when the database is ready, and Bitbucket Pipelines used to deploy it to Heroku.</p>
                     </div>
                     <figure>
                         <div class="box">
@@ -333,8 +333,8 @@
                         <h3><span lang="pl">OCR na sieciach neuronowych</span><span lang="en">Neural-network OCR</span></h3>
                         <p lang="pl">Praca licencjacka, 2022. Dwie sieci U-Net dzielą stronę na wiersze i&nbsp;wyrazy, a&nbsp;trzecia, CRNN, odczytuje słowa. Wytrenowałem wszystkie trzy, ostatnią na 4&nbsp;mln syntetycznych obrazów.</p>
                         <p lang="en">BSc thesis, 2022. Two U-Nets split the page into lines and words, and a third network, a CRNN, reads the words. I trained all three, the last one on 4&nbsp;million synthetic images.</p>
-                        <p lang="pl">Sam napisałem generator wsadowy dla CRNN i&nbsp;ręcznie opisałem zbiory testowe. Kod modeli, dane uczące dla sieci U-&NoBreak;Net oraz skrypty, które tworzą syntetyczne obrazy i&nbsp;łączą sieci w&nbsp;jeden program, wziąłem z&nbsp;publicznych repozytoriów i&nbsp;samouczków. Rozwijany od lat Tesseract wypadł w&nbsp;testach zdecydowanie lepiej; w&nbsp;pracy wyjaśniam dlaczego.</p>
-                        <p lang="en">I wrote the CRNN’s batch generator and annotated the test sets by hand. The model code, the U-&NoBreak;Nets’ training data and the scripts that create the synthetic images and join the networks into one program come from public repositories and tutorials. Tesseract, a mature engine, did clearly better in the tests, and the thesis explains why.</p>
+                        <p lang="pl">Sam napisałem generator wsadowy dla CRNN i&nbsp;ręcznie opisałem zbiory testowe. Kod modeli, dane uczące dla sieci U-&NoBreak;Net oraz skrypty, które tworzą syntetyczne obrazy i&nbsp;łączą sieci w&nbsp;jeden program, wziąłem z&nbsp;publicznych repozytoriów i&nbsp;samouczków.</p>
+                        <p lang="en">I wrote the CRNN’s batch generator and annotated the test sets by hand. The model code, the U-&NoBreak;Nets’ training data and the scripts that create the synthetic images and join the networks into one program come from public repositories and tutorials.</p>
                         <p class="proj__links"><a href="https://github.com/damiantomczyszyn/Praca-licencjacka-OCR-CRNN"><span lang="pl">Kod i&nbsp;praca (PDF) na GitHubie</span><span lang="en">Code and thesis (PDF, in Polish) on GitHub</span></a></p>
                     </div>
                     <!-- data-keep: the scanned book is in English in both language versions.
@@ -370,15 +370,15 @@
                     </figure>
                 </article>
 
-                <h3 class="sub"><span lang="pl">Mniejsze projekty</span><span lang="en">Smaller projects</span></h3>
+                <h3 class="sub"><span lang="pl">Pozostałe projekty</span><span lang="en">Other projects</span></h3>
                 <ul class="rows rows--wide" role="list">
                     <!-- Repository link to be added later: wrap the title in <a>, as in the next items. -->
-                    <li>
+                    <li id="projekt-nawadnianie">
                         <p class="when">2023–⁠2024</p>
                         <div>
                             <h4><span lang="pl">Nawadnianie sterowane prognozą pogody</span><span lang="en">Forecast-driven irrigation</span></h4>
-                            <p lang="pl">Prototyp sterownika na ESP8266 (C++), który na podstawie prognozy i&nbsp;odczytów z&nbsp;czujników ma decydować, czy podlewać. Algorytm sprawdziłem na danych historycznych ze 151&nbsp;dni; sterowania na żywo nie dokończyłem.</p>
-                            <p lang="en">A prototype ESP8266 controller (C++) meant to decide from the forecast and sensor readings whether to turn the watering on. I tested the algorithm on 151&nbsp;days of historical data; live control is unfinished.</p>
+                            <p lang="pl">Praca magisterska. Prototyp sterownika na ESP8266 (C++): drzewo decyzyjne na podstawie prognozy i&nbsp;odczytów z&nbsp;czujników ocenia, czy trzeba podlewać. Algorytm sprawdziłem na danych ze 151&nbsp;dni dla stacji meteorologicznej w&nbsp;Australii.</p>
+                            <p lang="en">MSc thesis. A prototype controller on the ESP8266 (C++): a decision tree uses the forecast and sensor readings to judge whether watering is needed. I tested the algorithm on 151&nbsp;days of data for a weather station in Australia.</p>
                         </div>
                     </li>
                     <li>
@@ -409,7 +409,7 @@
             </div>
         </section>
 
-        <!-- SKILLS. First column: used in the current job, per the CV. -->
+        <!-- SKILLS. First column: used in the current job, per the CV; Bash and Git confirmed by the owner. -->
         <section class="sec wrap" id="umiejetnosci" aria-labelledby="skills-title">
             <h2 id="skills-title"><span lang="pl">Umiejętności</span><span lang="en">Skills</span></h2>
             <div class="sec__body">
@@ -424,8 +424,8 @@
                     <tbody>
                         <tr>
                             <th scope="row"><span lang="pl">Programowanie</span><span lang="en">Programming</span></th>
-                            <td>C#&nbsp;/&nbsp;.NET, Razor, JavaScript, Python</td>
-                            <td>Java (Spring Boot), C, C++, Bash, PowerShell, Git</td>
+                            <td>C#&nbsp;/&nbsp;.NET, Razor, JavaScript, Python, Bash, Git</td>
+                            <td>Java (Spring Boot), C, C++, PowerShell</td>
                         </tr>
                         <tr>
                             <th scope="row"><span lang="pl">Dane</span><span lang="en">Data</span></th>
