@@ -25,6 +25,11 @@
   }
 
   /* Language -------------------------------------------------------------- */
+  // The canonical link is created here, not in the HTML: it depends on the language,
+  // and Google asks not to change an existing one with JavaScript.
+  var canonical = document.head.appendChild(document.createElement("link"));
+  canonical.rel = "canonical";
+
   function applyLang(lang, persist) {
     lang = lang === "en" ? "en" : "pl";
     root.lang = lang;
@@ -37,7 +42,7 @@
     setMeta('meta[property="og:title"]', title);
     setMeta('meta[property="og:url"]', url);
     setMeta('meta[property="og:locale"]', lang === "en" ? "en_GB" : "pl_PL");
-    document.querySelector('link[rel="canonical"]').setAttribute("href", url);
+    canonical.href = url;
 
     all("[data-set-lang]").forEach(function (btn) {
       btn.setAttribute("aria-pressed", String(btn.getAttribute("data-set-lang") === lang));
@@ -53,11 +58,16 @@
 
     if (!persist) return;
     save("dt-lang", lang);
+    syncUrl();
+  }
+
+  // Keeps ?lang=en in the address in step with the language on screen.
+  function syncUrl() {
     try {
       var here = new URL(location.href);
-      if (lang === "en") here.searchParams.set("lang", "en");
+      if (root.lang === "en") here.searchParams.set("lang", "en");
       else here.searchParams.delete("lang");
-      history.replaceState(null, "", here);
+      if (here.href !== location.href) history.replaceState(null, "", here);
     } catch (e) {
       // file:// or a sandboxed frame: the saved choice is enough.
     }
@@ -69,6 +79,16 @@
     });
   });
   applyLang(root.lang, false);
+  // Back and Forward change the address, not the language on screen.
+  window.addEventListener("popstate", syncUrl);
+
+  /* Skills table ---------------------------------------------------------- */
+  // On phones the CSS turns the table into blocks, and Safari then stops announcing it
+  // as a table. Explicit roles prevent that; HTML validators reject them in the markup.
+  var ROLES = { TABLE: "table", THEAD: "rowgroup", TBODY: "rowgroup", TR: "row", TD: "cell" };
+  all(".skills, .skills thead, .skills tbody, .skills tr, .skills th, .skills td").forEach(function (el) {
+    el.setAttribute("role", ROLES[el.tagName] || (el.scope === "col" ? "columnheader" : "rowheader"));
+  });
 
   /* Theme ----------------------------------------------------------------- */
   var themeBtn = document.querySelector("[data-theme-toggle]");
@@ -94,24 +114,37 @@
       links[a.getAttribute("href").slice(1)] = a;
     });
 
+    var middle = null; // the section in the middle of the screen
+    var atEnd = false; // on tall screens the last section never gets that far up
+    var mark = function () {
+      var current = atEnd ? "kontakt" : middle;
+      Object.keys(links).forEach(function (id) {
+        if (id === current) links[id].setAttribute("aria-current", "true");
+        else links[id].removeAttribute("aria-current");
+      });
+    };
     var spy = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          Object.keys(links).forEach(function (id) {
-            if (id === entry.target.id) links[id].setAttribute("aria-current", "true");
-            else links[id].removeAttribute("aria-current");
-          });
+          if (entry.isIntersecting) middle = entry.target.id;
         });
+        mark();
       },
       { rootMargin: "-45% 0px -50% 0px" }
     );
+    new IntersectionObserver(
+      function (entries) {
+        atEnd = entries[entries.length - 1].intersectionRatio >= 0.9;
+        mark();
+      },
+      { threshold: 0.9 }
+    ).observe(document.querySelector(".foot"));
     // The intro has no link of its own; watching it clears the highlight at the top.
     ["top"].concat(Object.keys(links)).forEach(function (id) {
       spy.observe(document.getElementById(id));
     });
 
-    // Diagram traffic moves only while the diagram is visible.
+    // Diagram traffic plays when the diagram comes into view.
     var live = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         entry.target.classList.toggle("is-live", entry.isIntersecting);
@@ -124,8 +157,8 @@
 
   /* Copy e-mail ------------------------------------------------------------ */
   var MESSAGES = {
-    pl: { ok: "Skopiowano", fail: "Zaznaczono adres, skopiuj go ręcznie" },
-    en: { ok: "Copied", fail: "Address selected, copy it by hand" },
+    pl: { ok: "Skopiowano", fail: "Nie skopiowano. Adres jest zaznaczony." },
+    en: { ok: "Copied", fail: "Couldn’t copy. The address is selected." },
   };
   var copyBtn = document.querySelector("[data-copy]");
   var status = document.getElementById("copy-status");

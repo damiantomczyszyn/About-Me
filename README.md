@@ -13,7 +13,7 @@ Static HTML, CSS and a little vanilla JavaScript, served by GitHub Pages from `m
 | `js/main.js` | Progressive enhancement: language, theme, current section, copy e-mail |
 | `fonts/` | Self-hosted Red Hat Display, Text and Mono (variable, latin + latin-ext, SIL OFL) |
 | `img/portrait-*` | Portrait cropped so the white studio background melts into the white badge |
-| `img/ocr-line-*.png` | Three lines of a 1916 book scan from the BSc thesis test set |
+| `img/ocr-line-*.png` | Three lines from the scan of a 1916 book, part of the BSc thesis test set (`-m`: the same line broken in two for phones) |
 | `img/og-image.jpg` | Preview shown when the link is shared |
 | `docs/CV_Dark_Uniwersalne.html` | Source of the CV |
 | `docs/Damian_Tomczyszyn_CV_Uniwersalne.pdf` | The CV linked from the site (keep this file name stable) |
@@ -26,13 +26,13 @@ Every text exists twice, as a pair of elements with `lang="pl"` and `lang="en"`:
 <span lang="pl">Kontakt</span><span lang="en">Contact</span>
 ```
 
-CSS shows only the pair matching `<html lang>`. Without JavaScript the page is Polish. Text that must stay visible in both versions (the English book quoted in the OCR project) carries `data-keep`. Attributes can't be paired, so `aria-label` and `alt` use `data-label-pl` / `data-label-en` and `data-alt-pl` / `data-alt-en`. The page title and description live in `data-title-*` / `data-description-*` on `<html>`.
+CSS shows the English half when `<html lang>` is `en` and the Polish half in every other case, so the page is Polish without JavaScript. Text that must stay visible in both versions (the English book quoted in the OCR project) carries `data-keep`. Attributes can't be paired, so `aria-label` and `alt` use `data-label-pl` / `data-label-en` and `data-alt-pl` / `data-alt-en`. The page title and description live in `data-title-*` / `data-description-*` on `<html>`.
 
 Rules the content follows:
 
-- **Skills table:** the first column lists only what is used in the current job, per the CV. Everything else goes in the second.
+- **Skills table:** the first column lists only what is used in the current job, per the CV. Everything else goes in the second. On phones the column names become short labels, set in `css/styles.css` (`.skills td:nth-child(…)::before`).
 - **Diagrams:** a solid line means built, a dashed line (`node--planned`) means planned.
-- **OCR figure:** the text under each scanned line is the network's real output, copied from `recognized_texts.txt` in the thesis repository. `<mark>` underlines its errors.
+- **OCR figure:** the text under each scanned line is the program's real output, i.e. the network's reading after its spell-checker, copied from `recognized_texts.txt` in the thesis repository. `<mark>` underlines the errors.
 - **Repository links:** the .NET API and the irrigation project have no link yet; comments in `index.html` mark where to add them.
 
 ## Regenerating the CV PDF

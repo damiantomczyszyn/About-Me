@@ -94,9 +94,10 @@
   --shadow: 0 20px 44px -30px rgba(15, 23, 42, 0.45);
 }
 
-/* Language switching: texts come in pairs of lang="pl" / lang="en" and only the
-   pair matching <html lang> is shown. data-keep opts out (quoted originals). */
-html[lang="pl"] body [lang="en"]:not([data-keep]),
+/* Language switching: texts come in pairs of lang="pl" / lang="en" and only one is
+   shown. Polish is the default for every <html lang> except English, because browser
+   translators rewrite that attribute. data-keep opts out (quoted originals). */
+html:not([lang="en"]) body [lang="en"]:not([data-keep]),
 html[lang="en"] body [lang="pl"]:not([data-keep]) {
   display: none !important;
 }
@@ -147,6 +148,8 @@ h1 {
   font-weight: 900;
   line-height: 0.94;
   letter-spacing: -0.035em;
+  margin-left: -0.03em; /* the D starts on the same axis as the text below */
+  overflow-wrap: break-word;
 }
 
 h2 {
@@ -170,7 +173,8 @@ h4 {
 }
 
 p,
-dd {
+dd,
+figcaption {
   text-wrap: pretty;
 }
 
@@ -290,6 +294,7 @@ a:hover {
 
 .top__in {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px 24px;
   min-height: 68px;
@@ -373,6 +378,12 @@ a:hover {
   fill: currentColor;
 }
 
+@media (min-width: 52.01em) {
+  .lang button {
+    min-height: 47px; /* underlines line up with the navigation */
+  }
+}
+
 /* Language and theme switching need JavaScript */
 html:not(.js) .lang,
 html:not(.js) .theme {
@@ -382,10 +393,10 @@ html:not(.js) .theme {
 /* Intro ------------------------------------------------------------------- */
 .hero__in {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 368px;
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr) 23rem;
+  align-items: start;
   gap: clamp(40px, 6vw, 96px);
-  padding-block: clamp(32px, 4vw, 56px) clamp(56px, 6vw, 88px);
+  padding-block: clamp(28px, 2.6vw, 40px) clamp(48px, 5vw, 72px);
 }
 
 .hero__text {
@@ -393,9 +404,18 @@ html:not(.js) .theme {
 }
 
 .role {
-  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.55em;
+  margin-top: 26px;
   color: var(--accent);
-  font: 700 clamp(1.25rem, 2.6vw, 1.75rem) / 1.2 var(--display);
+  font: 700 1.5rem / 1.2 var(--display);
+  font-size: clamp(1.375rem, 6.7cqi, 1.875rem);
+}
+
+.role__city {
+  color: var(--ink-2);
+  font-weight: 500;
 }
 
 .lede {
@@ -411,6 +431,11 @@ html:not(.js) .theme {
   align-items: center;
   gap: 14px 22px;
   margin-top: 34px;
+}
+
+.actions__links {
+  display: flex;
+  gap: 22px;
 }
 
 .actions a:not(.btn) {
@@ -440,10 +465,15 @@ html:not(.js) .theme {
   transform: translateX(-50%);
 }
 
+:root[data-theme="light"] .badge::before {
+  background: var(--line);
+  box-shadow: inset 0 2px 3px rgba(15, 23, 42, 0.28);
+}
+
 .badge img {
-  width: 300px;
+  width: 252px;
   height: auto;
-  margin: 24px auto 0;
+  margin: 22px auto 0;
 }
 
 .badge dl {
@@ -475,10 +505,17 @@ html:not(.js) .theme {
 /* Sections: heading on the left, content on the right --------------------- */
 .sec {
   display: grid;
-  grid-template-columns: 296px minmax(0, 1fr);
+  grid-template-columns: minmax(18.5rem, max-content) minmax(0, 1fr);
   gap: 32px 44px;
-  padding-block: clamp(56px, 8vw, 112px);
+  padding-block: clamp(52px, 6vw, 84px);
   border-top: 1px solid var(--line);
+}
+
+/* Menu links land with the section's edge right under the header (88 - 20 = 68px,
+   on phones 20 - 20 = 0), while a focused link keeps the full scroll padding. */
+.sec,
+.band {
+  scroll-margin-top: -20px;
 }
 
 /* the background change is enough of a divider after a band */
@@ -498,26 +535,69 @@ html:not(.js) .theme {
 
 .sub {
   margin: clamp(44px, 5vw, 64px) 0 18px;
+  font-size: clamp(1.25rem, 1.7vw, 1.375rem);
 }
 
-/* Current job */
+/* the last project already brings its own bottom padding */
+.proj + .sub {
+  margin-top: 0;
+}
+
+/* Current job: the same date column as in the rows below */
+.job {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 4px 24px;
+}
+
+.job > .when {
+  padding-top: 8px;
+  color: var(--ink);
+  font-weight: 600;
+}
+
 .job__org {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 20px;
   margin-top: 8px;
   color: var(--ink-2);
 }
 
-.job__org .when {
-  font-size: inherit;
+/* Three databases into one script, drawn with the same boxes as the projects */
+.flow {
+  display: grid;
+  grid-template-columns: auto clamp(24px, 10vw, 48px) minmax(0, auto);
+  align-items: center;
+  justify-content: start;
+  margin-top: 24px;
+}
+
+.flow ul {
+  display: grid;
+  gap: 8px;
+}
+
+.flow li {
+  padding: 5px 14px;
+  color: var(--ink);
+  font: 600 0.9375rem/1.4 var(--mono);
+}
+
+.flow svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--line-2);
+  stroke-width: 2;
+}
+
+.flow path {
+  vector-effect: non-scaling-stroke;
 }
 
 .duties {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 32px 48px;
-  margin-top: 32px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 24px 40px;
+  margin-top: 26px;
 }
 
 .duties p {
@@ -533,7 +613,7 @@ html:not(.js) .theme {
 /* Ruled rows: dates on the left, content on the right */
 .rows > li {
   display: grid;
-  grid-template-columns: 112px minmax(0, 1fr);
+  grid-template-columns: 7rem minmax(0, 1fr);
   gap: 4px 24px;
   padding-block: 18px;
   border-top: 1px solid var(--line);
@@ -551,18 +631,8 @@ html:not(.js) .theme {
 
 /* Projects ---------------------------------------------------------------- */
 .band {
-  padding-block: clamp(56px, 8vw, 112px);
+  padding-block: clamp(52px, 6vw, 84px);
   background: var(--band);
-}
-
-.band__head {
-  max-width: 40em;
-  margin-bottom: clamp(32px, 4vw, 52px);
-}
-
-.band__head p {
-  margin-top: 12px;
-  color: var(--ink-2);
 }
 
 .proj {
@@ -572,6 +642,10 @@ html:not(.js) .theme {
   gap: 32px clamp(40px, 6vw, 88px);
   padding-block: clamp(40px, 5vw, 72px);
   border-top: 1px solid var(--line);
+}
+
+h2 + .proj {
+  margin-top: clamp(20px, 2.4vw, 32px);
 }
 
 .proj__text p {
@@ -588,6 +662,22 @@ figcaption {
   color: var(--ink-3);
   font-size: 0.9375rem;
   line-height: 1.5;
+}
+
+/* Smaller projects: two columns once there is room for them */
+@media (min-width: 63.76em) {
+  .rows--wide {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(40px, 6vw, 88px);
+  }
+
+  .rows--wide > li {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 2px;
+    padding-block: 20px 26px;
+  }
 }
 
 /* Diagrams are plain boxes, so labels stay readable text at every width */
@@ -647,13 +737,16 @@ figcaption {
 .mesh svg {
   flex: none;
   width: 240px;
-  fill: var(--band);
   stroke: var(--line-2);
   stroke-width: 2;
 }
 
 .mesh__line {
   fill: none;
+}
+
+.mesh rect {
+  fill: var(--line-2);
 }
 
 .mesh p {
@@ -669,7 +762,8 @@ figcaption {
   font-size: 1rem;
 }
 
-/* Traffic on the links that exist; runs only while the figure is on screen */
+/* Traffic on the links that exist. It runs once, under 4 s, each time the figure
+   scrolls into view, so nothing keeps moving next to text being read (WCAG 2.2.2). */
 .pulse {
   fill: var(--accent);
   stroke: none;
@@ -677,7 +771,7 @@ figcaption {
 }
 
 .is-live .pulse {
-  animation: 3.6s linear infinite;
+  animation: 3.6s linear 1;
 }
 
 .is-live .pulse--1 {
@@ -742,14 +836,25 @@ figcaption {
 .routes i {
   color: var(--ink-3);
   font-style: normal;
+  white-space: nowrap;
 }
 
 .routes .gap {
   margin-top: 12px;
 }
 
+/* The second column starts with /groups. Safari keeps a margin at the top of a
+   column, which would put the two columns 12px out of line. */
+@media (min-width: 40.01em) {
+  .routes li:nth-child(9) {
+    margin-top: 0;
+    break-before: column;
+  }
+}
+
+/* the line ends in the middle of the database icon */
 .wire {
-  margin-left: 38px;
+  margin-left: 43px;
   padding: 14px 0 14px 16px;
   border-left: 2px solid var(--line-2);
   color: var(--ink-2);
@@ -770,12 +875,13 @@ figcaption {
   stroke-width: 2;
 }
 
-/* OCR: scanned line on top, what the network read below */
+/* OCR: scanned line on top, what the program returned below */
 .paper {
   padding: clamp(18px, 3vw, 30px);
   border-radius: 14px;
   background: var(--paper);
   color: var(--paper-ink);
+  box-shadow: var(--shadow);
 }
 
 .paper li + li {
@@ -802,12 +908,12 @@ figcaption {
 .paper mark {
   background: none;
   color: inherit;
-  text-decoration: underline wavy var(--error) 1.5px;
+  /* longhands: Safari before 26.2 drops the whole shorthand */
+  text-decoration-line: underline;
+  text-decoration-style: wavy;
+  text-decoration-color: var(--error);
+  text-decoration-thickness: 1.5px;
   text-underline-offset: 0.25em;
-}
-
-.paper figcaption {
-  color: var(--paper-ink-2);
 }
 
 /* Skills ------------------------------------------------------------------ */
@@ -841,6 +947,11 @@ figcaption {
   width: 38%;
 }
 
+/* the current job carries more weight than the rest */
+.skills td:nth-child(2) {
+  font-weight: 600;
+}
+
 .skills td:last-child {
   color: var(--ink-2);
 }
@@ -848,6 +959,7 @@ figcaption {
 .skills .none::before {
   content: "–";
   color: var(--ink-3);
+  font-weight: 400;
 }
 
 /* Contact ----------------------------------------------------------------- */
@@ -893,6 +1005,15 @@ figcaption {
   font-weight: 600;
 }
 
+/* the phone number belongs with the address, not among the profiles */
+.links li:first-child {
+  flex-basis: 100%;
+}
+
+.links li:first-child a {
+  font: 700 clamp(1.25rem, 2.4vw, 1.75rem) / 1.2 var(--display);
+}
+
 /* Footer ------------------------------------------------------------------ */
 .foot {
   padding-block: 28px;
@@ -907,10 +1028,12 @@ figcaption {
   gap: 6px 32px;
 }
 
-/* Narrower screens -------------------------------------------------------- */
-@media (max-width: 1020px) {
+/* Narrower screens --------------------------------------------------------
+   Limits are in em, so the layout also steps down for readers who enlarge the
+   browser's default font. At 16px they are 1020, 832, 640 and 358px. */
+@media (max-width: 63.75em) {
   .hero__in {
-    grid-template-columns: minmax(0, 1fr) 320px;
+    grid-template-columns: minmax(0, 1fr) 20rem;
     gap: 40px;
   }
 
@@ -932,7 +1055,7 @@ figcaption {
   }
 }
 
-@media (max-width: 800px) {
+@media (max-width: 52em) {
   html {
     scroll-padding-top: 20px;
   }
@@ -943,9 +1066,9 @@ figcaption {
   }
 
   .top__in {
-    flex-wrap: wrap;
     justify-content: space-between;
     padding-block: 10px 4px;
+    reading-flow: flex-visual; /* tab order follows the rows on screen */
   }
 
   .nav {
@@ -953,21 +1076,19 @@ figcaption {
     flex-wrap: wrap;
     gap: 0 24px;
     width: 100%;
-    margin: 0;
+  }
+
+  /* the header does not stick here, so its CV button would only repeat the one below it */
+  .tools > .btn {
+    display: none;
   }
 
   .hero__in {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .badge {
-    width: 100%;
-    max-width: 460px;
-  }
-
   .badge img {
     width: 240px;
-    margin-inline: auto;
   }
 
   .badge dl > div {
@@ -976,24 +1097,60 @@ figcaption {
   }
 }
 
-@media (max-width: 640px) {
+/* Tablets: the badge turns into a landscape card ("screen", because A4 is this wide too) */
+@media screen and (min-width: 40.01em) and (max-width: 52em) {
+  .badge {
+    display: grid;
+    grid-template-columns: 264px minmax(0, 1fr);
+  }
+
+  .badge::before {
+    left: 132px;
+  }
+
+  .badge picture {
+    align-self: end;
+  }
+
+  .badge img {
+    margin-top: 32px;
+  }
+
+  .badge dl {
+    padding-block: 12px;
+    border-top: 0;
+    border-left: 2px solid var(--paper-ink);
+  }
+}
+
+@media (max-width: 40em) {
   .nav {
     justify-content: space-between;
     gap: 0 8px;
     font-size: 0.9375rem;
   }
 
-  .actions .btn {
-    flex: 1 1 100%;
+  .actions {
+    gap: 10px 12px;
   }
 
-  .duties,
+  .actions .btn {
+    flex: 1 1 auto;
+    padding-inline: 10px;
+    white-space: nowrap;
+  }
+
+  .actions__links {
+    flex-basis: 100%;
+  }
+
+  .job,
   .box__grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .duties {
-    gap: 24px;
+  .job > .when {
+    padding-top: 0;
   }
 
   .rows > li {
@@ -1006,6 +1163,11 @@ figcaption {
 
   .routes {
     columns: 1;
+  }
+
+  /* the phone versions of the scan are all 440px wide */
+  .paper li:first-child img {
+    width: 100%;
   }
 
   .mesh {
@@ -1021,7 +1183,11 @@ figcaption {
     padding-top: 32px;
   }
 
-  /* The table becomes stacked blocks; roles in the markup keep it a table for screen readers */
+  .links {
+    gap: 4px 20px;
+  }
+
+  /* The table becomes stacked blocks; the roles set in main.js keep it a table for screen readers */
   .skills,
   .skills tbody,
   .skills tr,
@@ -1054,15 +1220,23 @@ figcaption {
     margin-top: 6px;
   }
 
+  /* Out of sight, but still a cell: without it a screen reader would announce the
+     next one under the "current job" header. */
   .skills td.none {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 
   .skills td::before {
     color: var(--ink-3);
+    font-weight: 400;
   }
 
-  html[lang="pl"] .skills td:nth-child(2)::before {
+  .skills td:nth-child(2)::before {
     content: "W pracy: ";
   }
 
@@ -1070,19 +1244,38 @@ figcaption {
     content: "At work: ";
   }
 
-  html[lang="pl"] .skills td:nth-child(3)::before {
-    content: "Poza pracą: ";
+  .skills td:nth-child(3)::before {
+    content: "Projekty i nauka: ";
   }
 
   html[lang="en"] .skills td:nth-child(3)::before {
-    content: "Outside work: ";
+    content: "Projects and study: ";
   }
 }
 
-@media (max-width: 359px) {
+@media (max-width: 22.4em) {
   .nav {
     gap: 0 6px;
     font-size: 0.875rem;
+  }
+
+  .badge dl > div {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  /* no room for it here, and the paragraph below says the same */
+  .flow {
+    display: none;
+  }
+
+  .mesh {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .mesh p {
+    padding-top: 0;
   }
 }
 
@@ -1124,36 +1317,24 @@ figcaption {
     --line: #c3cfdf;
     --line-2: #7588a5;
     --accent: #0369a1;
+    font-size: 8.8pt; /* type is set in rem, so this scales all of it */
   }
 
-  body {
-    font-size: 9.5pt;
-  }
-
-  h2 {
-    font-size: 19pt;
-  }
-
-  h3 {
-    font-size: 13.5pt;
-  }
-
-  h4 {
-    font-size: 10.5pt;
-  }
-
+  /* on paper: no controls, and no drawing that only repeats a paragraph */
   .top,
   .skip,
   .actions,
   .copy,
+  .foot,
+  .flow,
   .badge::before {
     display: none !important;
   }
 
   .hero__in {
-    grid-template-columns: minmax(0, 1fr) 250px;
+    grid-template-columns: minmax(0, 1fr) 236px;
     gap: 32px;
-    padding-block: 0 24px;
+    padding-block: 0 20px;
   }
 
   .badge {
@@ -1162,7 +1343,7 @@ figcaption {
   }
 
   .badge img {
-    width: 200px;
+    width: 172px;
     margin-top: 6px;
   }
 
@@ -1172,49 +1353,63 @@ figcaption {
     padding-block: 4px;
   }
 
+  /* browsers split a grid badly across pages */
+  .sec {
+    display: block;
+  }
+
   .sec,
   .band {
-    padding-block: 24px;
+    padding-block: 20px;
+  }
+
+  .sec > h2 {
+    margin-bottom: 12px;
   }
 
   .sub {
-    margin-top: 28px;
+    margin: 22px 0 10px;
+  }
+
+  .duties,
+  .rows--wide {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 28px;
+  }
+
+  .duties {
+    margin-top: 14px;
+  }
+
+  .rows--wide {
+    row-gap: 0;
+  }
+
+  .rows--wide > li {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
   }
 
   .rows > li,
   .skills tr > * {
-    padding-block: 9px;
-  }
-
-  .sec {
-    grid-template-columns: minmax(0, 1fr);
+    padding-block: 7px;
   }
 
   .proj {
     grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
     gap: 24px;
-    padding-block: 16px;
+    padding-block: 14px;
   }
 
   .proj__text p {
-    margin-top: 7px;
-  }
-
-  .node,
-  .node strong,
-  .mesh p,
-  .mesh strong,
-  .wire,
-  .paper p,
-  .when,
-  figcaption {
-    font-size: 8.5pt;
+    margin-top: 6px;
   }
 
   .routes {
     columns: 2;
     column-gap: 14px;
-    font-size: 7.5pt;
+    font-size: 7.4pt;
   }
 
   .mesh svg {
@@ -1227,6 +1422,7 @@ figcaption {
 
   .paper {
     border: 1px solid var(--line);
+    box-shadow: none;
   }
 
   h2,
